@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>씨엔에스 (CNS) | Certification Network Service</title>
-  <meta name="description" content="KC · FCC · CE · CB 인증 컨설팅 및 시험·디버깅 기술 지원">
+  <title data-ko="씨엔에스 (CNS) | Certification Network Service" data-en="CNS | Certification Network Service">씨엔에스 (CNS) | Certification Network Service</title>
+  <meta name="description" content="KC · FCC · CE · CB 인증 컨설팅 및 시험·디버깅 기술 지원" data-ko="KC · FCC · CE · CB 인증 컨설팅 및 시험·디버깅 기술 지원" data-en="KC, FCC, CE, and CB certification consulting, testing, and debugging support.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -260,7 +260,6 @@
       background: var(--ink); border-color: var(--ink);
       color: var(--bg); box-shadow: 0 4px 10px rgba(17, 24, 39, 0.15);
     }
-    /* 기존 .info-card 에 border-top 만 추가 */
     .info-card {
       background: var(--bg);
       border: 1px solid #CBD5E1;
@@ -269,8 +268,6 @@
       display: flex; flex-direction: column; gap: 14px;
       box-shadow: 0 12px 28px rgba(17, 24, 39, 0.06);
     }
-
-    /* CONTACT 작은 라벨용 */
     .contact-kicker {
       display: block;
       color: var(--red-bright);
@@ -306,6 +303,15 @@
       border-top: 1px solid var(--line);
     }
     .ftr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+
+    @media (max-width: 920px) {
+      .cards-3, .proc-grid, .contact-grid, .specs-bar-inner { grid-template-columns: 1fr; }
+      .spec-item span { flex: 0 0 auto; text-align: left; }
+      .hero { padding: 56px 0; }
+    }
+    @media (max-width: 640px) {
+      nav a:not(.hdr-cta) { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -315,7 +321,7 @@
     <a href="#" class="brand">
       <div class="brand-top">
         <img src="logo.png" alt="CNS" class="brand-logo">
-        <strong>씨엔에스</strong>
+        <strong data-ko="씨엔에스" data-en="CNS">씨엔에스</strong>
       </div>
       <span>Certification Network Service</span>
     </a>
@@ -351,10 +357,10 @@
 
 <div class="specs-bar">
   <div class="wrap specs-bar-inner">
-    <div class="spec-item"><span>Korea</span><strong>KC EMC · RF · 전기용품 · 생활용품</strong></div>
-    <div class="spec-item"><span>Global</span><strong>FCC Part 15/18 · CE · IECEE CB</strong></div>
-    <div class="spec-item"><span>Engineering</span><strong>노이즈 디버깅 · IP65 방수방진 · 신뢰성</strong></div>
-    <div class="spec-item"><span>Advisory</span><strong>인증 변경 · 파생모델 · 사후관리 · 17025</strong></div>
+    <div class="spec-item"><span>Korea</span><strong data-ko="KC EMC · RF · 전기용품 · 생활용품" data-en="KC EMC · RF · Electrical · Household">KC EMC · RF · 전기용품 · 생활용품</strong></div>
+    <div class="spec-item"><span>Global</span><strong data-ko="FCC Part 15/18 · CE · IECEE CB" data-en="FCC Part 15/18 · CE · IECEE CB">FCC Part 15/18 · CE · IECEE CB</strong></div>
+    <div class="spec-item"><span>Engineering</span><strong data-ko="노이즈 디버깅 · IP65 방수방진 · 신뢰성" data-en="Noise Debugging · IP65 · Reliability">노이즈 디버깅 · IP65 방수방진 · 신뢰성</strong></div>
+    <div class="spec-item"><span>Advisory</span><strong data-ko="인증 변경 · 파생모델 · 사후관리 · 17025" data-en="Changes · Derivatives · Follow-up · 17025">인증 변경 · 파생모델 · 사후관리 · 17025</strong></div>
   </div>
 </div>
 
@@ -376,7 +382,7 @@
           <img src="kc.png" alt="국내 인증 KC">
         </div>
         <div class="card-body">
-          <span class="card-tag">DOMESTIC</span>
+          <span class="card-tag">KOREA</span>
           <h3 data-ko="국내 인증 (KC)" data-en="KC Certification">국내 인증 (KC)</h3>
           <p data-ko="방송통신기자재 전자파·무선 적합성평가, 전기용품 안전인증·확인(KC 62368-1, 60335), 에너지효율 및 IP65 대응." data-en="EMC, RF, safety (62368-1, 60335), energy efficiency, and IP65 testing.">
             방송통신기자재 전자파·무선 적합성평가, 전기용품 안전인증·확인(KC 62368-1, 60335), 에너지효율 및 IP65 대응.
@@ -409,7 +415,12 @@
           <p data-ko="사전검증 및 EMC 노이즈 디버깅 지원, 파생모델 추가, 인증 변경·정지 보완 대응, ISO/IEC 17025·KOLAS 자문." data-en="Pre-test debugging, certificate changes, suspension recovery, and ISO/IEC 17025 advisory.">
             사전검증 및 EMC 노이즈 디버깅 지원, 파생모델 추가, 인증 변경·사후관리, ISO/IEC 17025·KOLAS 자문.
           </p>
-          <div class="pills"><span>디버깅</span><span>변경·파생</span><span>사후관리</span><span>KOLAS</span></div>
+          <div class="pills">
+            <span data-ko="디버깅" data-en="Debugging">디버깅</span>
+            <span data-ko="변경·파생" data-en="Modifications">변경·파생</span>
+            <span data-ko="사후관리" data-en="Follow-up">사후관리</span>
+            <span>KOLAS</span>
+          </div>
         </div>
       </article>
     </div>
@@ -427,36 +438,36 @@
     <div class="proc-grid">
       <div class="proc">
         <div class="n">STEP 01</div>
-        <h4>사양·이슈 검토</h4>
-        <p>회로·모듈 구성, 기존 성적서 및 인증서 현황 확인</p>
+        <h4 data-ko="사양·이슈 검토" data-en="Spec &amp; Issue Review">사양·이슈 검토</h4>
+        <p data-ko="회로·모듈 구성, 기존 성적서 및 인증서 현황 확인" data-en="Review circuit/module specs, existing test reports, and certificate status.">회로·모듈 구성, 기존 성적서 및 인증서 현황 확인</p>
       </div>
       <div class="proc">
         <div class="n">STEP 02</div>
-        <h4>규격·일정 설계</h4>
-        <p>시험 항목, 샘플 수량, 병행 가능 일정 및 리스크 도출</p>
+        <h4 data-ko="규격·일정 설계" data-en="Standards &amp; Plan">규격·일정 설계</h4>
+        <p data-ko="시험 항목, 샘플 수량, 병행 가능 일정 및 리스크 도출" data-en="Define test items, sample quantities, parallel schedules, and key risks.">시험 항목, 샘플 수량, 병행 가능 일정 및 리스크 도출</p>
       </div>
       <div class="proc">
         <div class="n">STEP 03</div>
-        <h4>시험·디버깅 연계</h4>
-        <p>시험소 협의, 보완·디버깅 대응, 파생·변경 서류 정리</p>
+        <h4 data-ko="시험·디버깅 연계" data-en="Testing &amp; Debugging">시험·디버깅 연계</h4>
+        <p data-ko="시험소 협의, 보완·디버깅 대응, 파생·변경 서류 정리" data-en="Coordinate with labs, handle debugging/fixes, and prepare filing documents.">시험소 협의, 보완·디버깅 대응, 파생·변경 서류 정리</p>
       </div>
       <div class="proc">
         <div class="n">STEP 04</div>
-        <h4>완료·사후관리</h4>
-        <p>등록·발급 확인 및 차기 변경·파생·정기 점검 안내</p>
+        <h4 data-ko="완료·사후관리" data-en="Approval &amp; Follow-up">완료·사후관리</h4>
+        <p data-ko="등록·발급 확인 및 차기 변경·파생·정기 점검 안내" data-en="Confirm issuance and guide future updates, derivatives, and renewals.">등록·발급 확인 및 차기 변경·파생·정기 점검 안내</p>
       </div>
     </div>
 
     <div class="faq" id="faq">
       <details open>
         <summary data-ko="견적·검토 요청 시 함께 보내주시면 좋은 자료" data-en="Recommended documents for faster review">견적·검토 요청 시 함께 보내주시면 빠른 자료</summary>
-        <div class="faq-body">
+        <div class="faq-body" data-ko="제품 사양서(스펙/정격), 회로도·블록도, 내장 무선모듈 인증 여부(KC/FCC ID 등), 외관 사진, 출시 일정 및 기존 인증번호(변경·파생 건의 경우)를 함께 보내주시면 신속히 검토해 회신드립니다." data-en="Please share product specs/ratings, schematics or block diagrams, embedded wireless module IDs (KC/FCC ID, etc.), external photos, target launch date, and existing certificate numbers (for modifications or derivative models) for a faster review and quote.">
           제품 사양서(스펙/정격), 회로도·블록도, 내장 무선모듈 인증 여부(KC/FCC ID 등), 외관 사진, 출시 일정 및 기존 인증번호(변경·파생 건의 경우)를 함께 보내주시면 신속히 검토해 회신드립니다.
         </div>
       </details>
       <details>
         <summary data-ko="해외 제조사·바이어 영문 기술 대응도 가능한가요?" data-en="Do you support English technical communication with overseas teams?">해외 제조사·바이어 영문 기술 대응도 가능한가요?</summary>
-        <div class="faq-body">
+        <div class="faq-body" data-ko="네, 영문 기술 문서와 이메일 기반으로 해외 본사·제조사 엔지니어와 직접 샘플 구성, 시험 모드 설정, 보완 사항 및 일정 조율이 가능합니다." data-en="Yes. We communicate directly with overseas headquarters and manufacturer engineers in English via technical documentation and email to coordinate sample setup, test modes, corrective actions, and schedules.">
           네, 영문 기술 문서와 이메일 기반으로 해외 본사·제조사 엔지니어와 직접 샘플 구성, 시험 모드 설정, 보완 사항 및 일정 조율이 가능합니다.
         </div>
       </details>
@@ -473,35 +484,47 @@
         문의 유형을 선택하고 버튼을 누르면 메일 제목과 기본 양식이 자동으로 채워집니다.
       </p>
       <div class="chips" id="topicChips">
-        <button type="button" class="chip active" data-topic="[신규 인증] KC/해외 인증 문의">신규 인증</button>
-        <button type="button" class="chip" data-topic="[디버깅] 사전검증/불합격 대응 문의">디버깅</button>
-        <button type="button" class="chip" data-topic="[변경/파생] 파생모델·인증서 변경 문의">변경·파생</button>
-        <button type="button" class="chip" data-topic="[자문] ISO/IEC 17025·KOLAS 자문 문의">17025 자문</button>
+        <button type="button" class="chip active"
+          data-ko="신규 인증" data-en="New Certification"
+          data-topic-ko="[신규 인증] KC/해외 인증 문의"
+          data-topic-en="[New Certification] KC / Global Certification Inquiry">신규 인증</button>
+        <button type="button" class="chip"
+          data-ko="디버깅" data-en="Debugging"
+          data-topic-ko="[디버깅] 사전검증/불합격 대응 문의"
+          data-topic-en="[Debugging] Pre-test / Failure Support Inquiry">디버깅</button>
+        <button type="button" class="chip"
+          data-ko="변경·파생" data-en="Modifications"
+          data-topic-ko="[변경/파생] 파생모델·인증서 변경 문의"
+          data-topic-en="[Modification/Derivative] Certificate Change Inquiry">변경·파생</button>
+        <button type="button" class="chip"
+          data-ko="17025 자문" data-en="17025 Advisory"
+          data-topic-ko="[자문] ISO/IEC 17025·KOLAS 자문 문의"
+          data-topic-en="[Advisory] ISO/IEC 17025 / KOLAS Consulting Inquiry">17025 자문</button>
       </div>
-      <a id="mailtoLink" href="mailto:cns@i-cns.com?subject=%5B%EC%8B%A0%EA%B7%9C%20%EC%9D%B8%EC%A6%9D%5D%20KC%2F%ED%95%B4%EC%99%B8%20%EC%9D%B8%EC%A6%9D%20%EB%AC%B8%EC%9D%98&body=1.%20%EC%A0%9C%ED%92%88%EB%AA%85%20%2F%20%EB%AA%A8%EB%8D%B8%EB%AA%85%3A%0D%0A2.%20%EB%8C%80%EC%83%81%20%EC%8B%9C%EC%9E%A5%20%28%EA%B5%AD%EB%82%B4%2F%ED%95%B4%EC%99%B8%29%3A%0D%0A3.%20%EB%AA%A9%ED%91%90%20%EC%9D%BC%EC%A0%95%3A%0D%0A4.%20%EA%B8%B0%EC%A1%B4%20%EC%9D%B8%EC%A6%9D%EB%B2%88%ED%98%B8%20%28%ED%95%B4%EB%8B%B9%20%EC%8B%9C%29%3A%0D%0A5.%20%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%0D%0A" class="btn-red">
+      <a id="mailtoLink" href="mailto:cns@i-cns.com?subject=%5B%EC%8B%A0%EA%B7%9C%20%EC%9D%B8%EC%A6%9D%5D%20KC%2F%ED%95%B4%EC%99%B8%20%EC%9D%B8%EC%A6%9D%20%EB%AC%B8%EC%9D%98&body=1.%20%EC%A0%9C%ED%92%88%EB%AA%85%20%2F%20%EB%AA%A8%EB%8D%B8%EB%AA%85%3A%0D%0A2.%20%EB%8C%80%EC%83%81%20%EC%8B%9C%EC%9E%A5%20%28%EA%B5%AD%EB%82%B4%2F%ED%95%B4%EC%99%B8%29%3A%0D%0A3.%20%EB%AA%A9%ED%91%90%20%EC%9D%BC%EC%A0%95%3A%0D%0A4.%20%EA%B8%B0%EC%A1%B4%20%EC%9D%B8%EC%A6%9D%EB%B2%88%ED%98%B8%20%28%ED%95%B4%EB%8B%B9%20%EC%8B%9C%29%3A%0D%0A5.%20%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%0D%0A" class="btn-red" data-ko="이메일로 문의하기 →" data-en="Send Email Inquiry →">
         이메일로 문의하기 →
       </a>
     </div>
 
     <div class="info-card">
       <div class="info-row">
-        <span>상담 및 문의</span>
-        <strong><small class="role-prefix">대표</small> 채수욱</strong>
+        <span data-ko="상담 및 문의" data-en="Contact">상담 및 문의</span>
+        <strong data-ko="<small class=&quot;role-prefix&quot;>대표</small> 채수욱" data-en="Suwook, Chae <small class=&quot;role-prefix&quot;>| Principal Consultant</small>"><small class="role-prefix">대표</small> 채수욱</strong>
       </div>
       <div class="info-row">
         <span>Email</span>
         <div style="display:flex; align-items:center; gap:10px;">
-          <button type="button" class="copy" id="copyEmailBtn">복사</button>
+          <button type="button" class="copy" id="copyEmailBtn" data-ko="복사" data-en="Copy">복사</button>
           <strong id="emailText" class="email-addr">cns@i-cns.com</strong>
         </div>
       </div>
       <div class="info-row">
         <span>HP</span>
-        <strong>010-4730-7645</strong>
+        <strong data-ko="010-4730-7645" data-en="+82-10-4730-7645">010-4730-7645</strong>
       </div>
       <div class="info-row">
         <span>TEL</span>
-        <strong>031-831-8438</strong>
+        <strong data-ko="031-831-8438" data-en="+82-31-831-8438">031-831-8438</strong>
       </div>
     </div>
   </div>
@@ -509,49 +532,63 @@
 
 <footer>
   <div class="wrap ftr">
-    <div>씨엔에스 (Certification Network Service) | www.i-cns.com</div>
+    <div data-ko="씨엔에스 (Certification Network Service) | www.i-cns.com" data-en="CNS (Certification Network Service) | www.i-cns.com">씨엔에스 (Certification Network Service) | www.i-cns.com</div>
     <div>&copy; 2026 CNS. All rights reserved.</div>
   </div>
 </footer>
 
 <script>
+  let currentLang = 'ko';
   const langBtns = document.querySelectorAll('.lang button');
+  const chips = document.querySelectorAll('#topicChips .chip');
+  const mailtoLink = document.getElementById('mailtoLink');
+  const emailAddr = document.getElementById('emailText').textContent.trim().toLowerCase();
+  const copyBtn = document.getElementById('copyEmailBtn');
+
+  function updateMailto() {
+    const activeChip = document.querySelector('#topicChips .chip.active');
+    const topic = currentLang === 'en' ? activeChip.dataset.topicEn : activeChip.dataset.topicKo;
+    const body = currentLang === 'en'
+      ? "1. Product / Model Name:%0D%0A2. Target Market (Korea / Global):%0D%0A3. Target Schedule:%0D%0A4. Existing Certificate No. (if any):%0D%0A5. Inquiry Details:%0D%0A"
+      : "1. 제품명 / 모델명:%0D%0A2. 대상 시장 (국내/해외):%0D%0A3. 목표 일정:%0D%0A4. 기존 인증번호 (해당 시):%0D%0A5. 문의 내용:%0D%0A";
+    mailtoLink.href = `mailto:${emailAddr}?subject=${encodeURIComponent(topic)}&body=${body}`;
+  }
+
   langBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       langBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const lang = btn.dataset.lang;
+      currentLang = btn.dataset.lang;
+      document.documentElement.lang = currentLang;
+
       document.querySelectorAll('[data-ko][data-en]').forEach(el => {
-        el.innerHTML = el.dataset[lang];
+        if (el.tagName === 'META') {
+          el.setAttribute('content', el.dataset[currentLang]);
+        } else {
+          el.innerHTML = el.dataset[currentLang];
+        }
       });
+
+      updateMailto();
     });
   });
-
-  const chips = document.querySelectorAll('#topicChips .chip');
-  const mailtoLink = document.getElementById('mailtoLink');
-  const emailAddr = document.getElementById('emailText').textContent.trim().toLowerCase();
-
-  function updateMailto(topic) {
-    const body = "1. 제품명 / 모델명:%0D%0A2. 대상 시장 (국내/해외):%0D%0A3. 목표 일정:%0D%0A4. 기존 인증번호 (해당 시):%0D%0A5. 문의 내용:%0D%0A";
-    mailtoLink.href = `mailto:${emailAddr}?subject=${encodeURIComponent(topic)}&body=${body}`;
-  }
 
   chips.forEach(chip => {
     chip.addEventListener('click', () => {
       chips.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
-      updateMailto(chip.dataset.topic);
+      updateMailto();
     });
   });
 
-  const copyBtn = document.getElementById('copyEmailBtn');
   copyBtn.addEventListener('click', () => {
     navigator.clipboard.writeText(emailAddr).then(() => {
-      copyBtn.textContent = '복사됨';
-      setTimeout(() => { copyBtn.textContent = '복사'; }, 1600);
+      copyBtn.textContent = currentLang === 'en' ? 'Copied' : '복사됨';
+      setTimeout(() => {
+        copyBtn.textContent = currentLang === 'en' ? 'Copy' : '복사';
+      }, 1600);
     });
   });
 </script>
 </body>
 </html>
-```[cite: 27, 28]
