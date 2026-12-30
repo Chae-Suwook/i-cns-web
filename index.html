@@ -57,34 +57,18 @@
     .hdr { display: flex; align-items: center; justify-content: space-between; height: 86px; gap: 16px; }
     .brand {
       display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-    }
-    .brand-top {
-      display: flex;
       align-items: center;
-      gap: 10px;
+      flex-shrink: 0;
+      padding: 4px 0;
     }
-    .brand-logo {
-      width: 48px; height: 48px; border-radius: 50%;
+    .brand-lockup {
+      height: 70px;
+      width: auto;
+      max-width: 480px;
       object-fit: contain;
-      border: 1px solid rgba(183, 28, 28, 0.15);
-      background: #fff;
-    }
-    .brand strong {
-      font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      line-height: 1;
-    }
-    .brand span {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.01em;
-      line-height: 1.1;
+      object-position: left center;
+      transform: scale(1.12); /* 이미지 자체 여백이 많을 때만 살짝 확대 */
+      transform-origin: left center;
     }
 
     nav { display: flex; align-items: center; gap: 24px; font-size: 0.92rem; font-weight: 600; color: var(--sub); }
@@ -97,6 +81,7 @@
       background: linear-gradient(135deg, var(--red-bright) 0%, var(--red) 100%);
       color: var(--bg) !important; font-size: 0.86rem; font-weight: 700;
       box-shadow: 0 4px 14px rgba(183, 28, 28, 0.25);
+      white-space: nowrap;
     }
     .hdr-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(183, 28, 28, 0.35); }
 
@@ -317,7 +302,11 @@
       .hero { padding: 56px 0; }
     }
     @media (max-width: 640px) {
+      .hdr { height: 72px; gap: 10px; }
+      .brand-lockup { height: 40px; max-width: 240px; }
+      nav { gap: 10px; }
       nav a:not(.hdr-cta) { display: none; }
+      .hdr-cta { padding: 8px 12px; font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -325,12 +314,8 @@
 
 <header>
   <div class="wrap hdr">
-    <a href="#" class="brand">
-      <div class="brand-top">
-        <img src="logo.png" alt="CNS" class="brand-logo">
-        <strong data-ko="씨엔에스" data-en="CNS">씨엔에스</strong>
-      </div>
-      <span>Certification Network Service</span>
+    <a href="#" class="brand" aria-label="씨엔에스 Certification Network Service">
+      <img src="logo-full.png" alt="씨엔에스 Certification Network Service" class="brand-lockup">
     </a>
     <nav>
       <a href="#scope" data-ko="업무분야" data-en="Scope">업무분야</a>
@@ -357,7 +342,7 @@
     </p>
     <div class="actions">
       <a href="#contact" class="btn-red" data-ko="상담·견적 문의 →" data-en="Request Quote →">상담·견적 문의 →</a>
-      <a href="#scope" class="btn-light" data-ko="대응 분야 보기" data-en="Explore Scope">대응 분야 보기</a>
+      <a href="#scope" data-ko="대응 분야 보기" data-en="Explore Scope">대응 분야 보기</a>
     </div>
   </div>
 </section>
