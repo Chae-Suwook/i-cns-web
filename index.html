@@ -111,6 +111,7 @@
     }
     .hero-scrim {
       position: absolute; inset: 0;
+      pointer-events: none;
       background: linear-gradient(90deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.35) 42%, rgba(255, 255, 255, 0.05) 100%);
     }
     .hero-inner { position: relative; z-index: 2; padding: 84px 0; max-width: 660px; }
@@ -597,10 +598,10 @@
   });
 
   document.addEventListener('contextmenu', (e) => {
-    if (e.target.closest('img')) e.preventDefault();
+    if (e.target.closest('img, .hero, .hero-media')) e.preventDefault();
   });
   document.addEventListener('dragstart', (e) => {
-    if (e.target.tagName === 'IMG') e.preventDefault();
+    if (e.target.closest('img, .hero, .hero-media')) e.preventDefault();
   });
 </script>
 </body>
