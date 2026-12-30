@@ -189,20 +189,19 @@
     .card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(17, 24, 39, 0.08); }
     .card-thumb {
       position: relative;
-      height: 240px;
-      padding: 12px;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      padding: 0;
       overflow: hidden;
-      background: #F4F6F9;
+      background: #EEF2F6;
       border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .card-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      border-radius: 8px;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: contrast(1.04);
       display: block;
     }
     .card-thumb.photo-thumb {
@@ -241,35 +240,72 @@
     .faq-body { padding: 0 24px 20px; font-size: 0.92rem; color: var(--sub); line-height: 1.6; }
 
     /* ===== Contact Band ===== */
-    .contact { background: var(--dark); color: var(--bg); padding: 64px 0; border-top: 4px solid var(--red-bright); }
+    .contact {
+      background: #F1F5F9;
+      color: var(--ink);
+      padding: 72px 0;
+      border-top: 1px solid var(--line);
+    }
     .contact-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 40px; align-items: center; }
-    .contact h2 { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px; }
-    .contact p { font-size: 0.96rem; color: #9CA3AF; margin-bottom: 24px; }
+    .contact h2 { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--ink); }
+    .contact p { font-size: 0.96rem; color: var(--sub); margin-bottom: 24px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .chip { padding: 9px 14px; border-radius: 6px; font-size: 0.84rem; font-weight: 700; background: rgba(255,255,255,0.06); color: #D1D5DB; border: 1px solid rgba(255,255,255,0.16); transition: all 0.2s; }
-    .chip.active { background: var(--red-bright); border-color: var(--red-bright); color: var(--bg); box-shadow: 0 4px 12px rgba(183, 28, 28, 0.35); }
+    .chip {
+      padding: 9px 14px; border-radius: 6px; font-size: 0.84rem; font-weight: 700;
+      background: var(--bg); color: var(--sub);
+      border: 1px solid #CBD5E1; transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.active {
+      background: var(--ink); border-color: var(--ink);
+      color: var(--bg); box-shadow: 0 4px 10px rgba(17, 24, 39, 0.15);
+    }
+    /* 기존 .info-card 에 border-top 만 추가 */
+    .info-card {
+      background: var(--bg);
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid var(--red-bright);
+      border-radius: 12px; padding: 28px;
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 12px 28px rgba(17, 24, 39, 0.06);
+    }
 
-    .info-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-    .info-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    /* CONTACT 작은 라벨용 */
+    .contact-kicker {
+      display: block;
+      color: var(--red-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
     .info-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .info-row span { font-size: 0.86rem; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.06em; }
-    .info-row strong { font-size: 0.96rem; font-weight: 500; color: #E5E7EB; }
-    .info-row .role-prefix { font-size: 0.78em; font-weight: 400; opacity: 0.85; margin-right: 2px; }
+    .info-row span { font-size: 0.84rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .info-row strong { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+    .info-row .role-prefix { font-size: 0.8em; font-weight: 500; color: var(--muted); margin-right: 3px; }
     .email-addr { text-transform: lowercase; }
-    .copy { padding: 5px 11px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1); color: var(--bg); font-size: 0.76rem; font-weight: 700; }
+    .copy {
+      padding: 5px 11px; border-radius: 5px;
+      border: 1px solid #CBD5E1;
+      background: var(--bg-soft); color: var(--sub);
+      font-size: 0.76rem; font-weight: 700;
+    }
+    .copy:hover { background: var(--line); color: var(--ink); }
 
     /* ===== Footer ===== */
-    footer { background: #080B10; color: #9CA3AF; padding: 24px 0; font-size: 0.82rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    footer {
+      background: var(--bg);
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 0.82rem;
+      border-top: 1px solid var(--line);
+    }
     .ftr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-
-    @media (max-width: 920px) {
-      .cards-3, .proc-grid, .contact-grid, .specs-bar-inner { grid-template-columns: 1fr; }
-      .spec-item span { flex: 0 0 auto; text-align: left; }
-      .hero { padding: 56px 0; }
-    }
-    @media (max-width: 640px) {
-      nav a:not(.hdr-cta) { display: none; }
-    }
   </style>
 </head>
 <body>
@@ -297,7 +333,7 @@
 </header>
 
 <section class="hero">
-  <img class="hero-media" src="hero.jpg" alt="CNS Certification Consulting">
+  <img class="hero-media" src="hero.png" alt="CNS Certification Consulting">
   <div class="hero-scrim"></div>
   <div class="wrap hero-inner">
     <h1 data-ko="시험소 실무 기반의<br>인증 컨설팅 &amp; 기술 대응" data-en="Lab-Grounded Certification<br>&amp; Debugging Support">
@@ -337,7 +373,7 @@
     <div class="cards-3">
       <article class="card">
         <div class="card-thumb">
-          <img src="kc.jpg" alt="국내 인증 KC">
+          <img src="kc.png" alt="국내 인증 KC">
         </div>
         <div class="card-body">
           <span class="card-tag">DOMESTIC</span>
@@ -351,7 +387,7 @@
 
       <article class="card">
         <div class="card-thumb">
-          <img src="global.jpg" alt="해외 인증 & CB">
+          <img src="global.png" alt="해외 인증 & CB">
         </div>
         <div class="card-body">
           <span class="card-tag">GLOBAL</span>
@@ -365,7 +401,7 @@
 
       <article class="card">
         <div class="card-thumb photo-thumb">
-          <img src="lab.jpg" alt="디버깅 & 사후관리">
+          <img src="lab.png" alt="디버깅 & 사후관리">
         </div>
         <div class="card-body">
           <span class="card-tag">LAB &amp; ADVISORY</span>
@@ -431,6 +467,7 @@
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
     <div>
+      <small class="contact-kicker">Contact</small>
       <h2 data-ko="상담 및 견적 문의" data-en="Contact CNS">상담 및 견적 문의</h2>
       <p data-ko="문의 유형을 선택하고 버튼을 누르면 메일 제목과 기본 양식이 자동으로 채워집니다." data-en="Select an inquiry topic to pre-fill your email draft.">
         문의 유형을 선택하고 버튼을 누르면 메일 제목과 기본 양식이 자동으로 채워집니다.
@@ -518,5 +555,3 @@
 </body>
 </html>
 ```[cite: 27, 28]
-
-이 파일을 그대로 `Chae-Suwook/i-cns-web` 저장소 루트의 `index.html`에 덮어쓰기 업로드하시면 됩니다. 혹시 `kc.jpg`·`global.jpg`의 여백 색상이 사진과 살짝 다르게 보이면 `#F4F6F9` 값을 `#EEF2F6`나 `#FFFFFF`로만 한 번 맞춰 보세요[cite: 27, 28].
