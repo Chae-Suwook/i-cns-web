@@ -36,6 +36,12 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+    img {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
     button { font-family: inherit; cursor: pointer; }
 
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
@@ -588,6 +594,13 @@
         copyBtn.textContent = currentLang === 'en' ? 'Copy' : '복사';
       }, 1600);
     });
+  });
+
+  document.addEventListener('contextmenu', (e) => {
+    if (e.target.closest('img')) e.preventDefault();
+  });
+  document.addEventListener('dragstart', (e) => {
+    if (e.target.tagName === 'IMG') e.preventDefault();
   });
 </script>
 </body>
