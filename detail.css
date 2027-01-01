@@ -149,7 +149,6 @@ html { scroll-padding-top: 150px; }
 @media (max-width: 920px) {
   section { padding: 56px 0; }
   .d-hero-in { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; padding-bottom: 40px; }
-  .d-hero-in > img { aspect-ratio: 16 / 9; object-fit: cover; }
   .d-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .others { grid-template-columns: minmax(0, 1fr); }
 }
