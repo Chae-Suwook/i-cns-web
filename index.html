@@ -231,6 +231,18 @@
       object-fit: cover;
       border-radius: 0;
     }
+    /* 카드 어디를 눌러도 세부 페이지로 이동 */
+    .card { position: relative; }
+    .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+    .card-link:focus-visible { outline: none; }
+    .card-link:focus-visible::after { outline: 3px solid #1D4ED8; outline-offset: -3px; border-radius: var(--radius-lg); }
+    .card:hover .card-link { color: var(--red); }
+    .card-more {
+      position: absolute; right: 14px; bottom: 14px; padding: 9px 14px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.96); color: var(--red); font-size: 0.88rem; font-weight: 800;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.18);
+    }
+    .card:hover .card-more { background: var(--red); color: var(--bg); }
     .card-body { padding: 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
     .card-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; color: var(--red); background: var(--red-soft); padding: 3px 8px; border-radius: 4px; align-self: flex-start; }
     .card h3 { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
@@ -447,10 +459,11 @@
       <article class="card">
         <div class="card-thumb">
           <img src="kc.webp" width="960" height="720" loading="lazy" alt="KC 마크">
+          <span class="card-more" aria-hidden="true" data-ko="자세히 보기 →" data-en="Learn more →">자세히 보기 →</span>
         </div>
         <div class="card-body">
           <span class="card-tag">KOREA</span>
-          <h3 data-ko="국내 인증 (KC)" data-en="KC Certification">국내 인증 (KC)</h3>
+          <h3><a class="card-link" href="kc.html" data-ko="국내 인증 (KC)" data-en="KC Certification">국내 인증 (KC)</a></h3>
           <p data-ko="방송통신기자재 전자파·무선 적합성평가, 전기용품·생활용품 안전인증·안전확인·공급자적합성확인(KC 62368-1, 60335 등), 에너지효율 대응." data-en="EMC and RF conformity assessment, electrical and household product safety (KC 62368-1, 60335 and more), and energy efficiency.">
             방송통신기자재 전자파·무선 적합성평가, 전기용품·생활용품 안전인증·안전확인·공급자적합성확인(KC 62368-1, 60335 등), 에너지효율 대응.
           </p>
@@ -461,10 +474,11 @@
       <article class="card">
         <div class="card-thumb">
           <img src="global.webp" width="960" height="720" loading="lazy" alt="CE, FCC 등 해외 인증 마크와 지구본">
+          <span class="card-more" aria-hidden="true" data-ko="자세히 보기 →" data-en="Learn more →">자세히 보기 →</span>
         </div>
         <div class="card-body">
           <span class="card-tag">GLOBAL</span>
-          <h3 data-ko="해외 인증 &amp; CB" data-en="Global &amp; CB">해외 인증 &amp; CB</h3>
+          <h3><a class="card-link" href="global.html" data-ko="해외 인증 &amp; CB" data-en="Global &amp; CB">해외 인증 &amp; CB</a></h3>
           <p data-ko="미국 FCC (Part 15 · Part 18) 시험 연계, 유럽 CE (LVD · EMCD · RED · RoHS) 및 IECEE CB 스킴 해외 인증 확장." data-en="FCC Part 15/18, CE directives (LVD, EMCD, RED), RoHS, and IECEE CB scheme.">
             미국 FCC (Part 15 · Part 18) 시험 연계, 유럽 CE (LVD · EMCD · RED · RoHS) 및 IECEE CB 스킴 해외 인증 확장.
           </p>
@@ -475,10 +489,11 @@
       <article class="card">
         <div class="card-thumb photo-thumb">
           <img src="lab.webp" width="960" height="720" loading="lazy" alt="계측기로 회로 기판을 점검하는 모습">
+          <span class="card-more" aria-hidden="true" data-ko="자세히 보기 →" data-en="Learn more →">자세히 보기 →</span>
         </div>
         <div class="card-body">
           <span class="card-tag">ENGINEERING</span>
-          <h3 data-ko="디버깅 &amp; 사후대응" data-en="Debugging &amp; Advisory">디버깅 &amp; 사후대응</h3>
+          <h3><a class="card-link" href="debugging.html" data-ko="디버깅 &amp; 사후대응" data-en="Debugging &amp; Advisory">디버깅 &amp; 사후대응</a></h3>
           <p data-ko="사전검증 및 EMC 노이즈 디버깅 지원, IP65 방수방진·신뢰성 시험 연계, 파생모델 추가, 인증 변경·정지 보완 대응, ISO/IEC 17025·KOLAS 인정 준비 자문." data-en="Pre-test EMC debugging, IP65 and reliability test coordination, derivative models, certificate changes, suspension recovery, and advisory for ISO/IEC 17025 and KOLAS accreditation.">
             사전검증 및 EMC 노이즈 디버깅 지원, IP65 방수방진·신뢰성 시험 연계, 파생모델 추가, 인증 변경·정지 보완 대응, ISO/IEC 17025·KOLAS 인정 준비 자문.
           </p>
@@ -691,20 +706,13 @@
   <a class="ask" href="#contact" data-ko="문의 남기기" data-en="Write to us">문의 남기기</a>
 </div>
 
+<script src="config.js"></script>
 <script>
-  /* ===== 여기만 채우면 됩니다 =====
-     따옴표 안에 값을 넣으면 화면에 나타나고, 비워 두면 보이지 않습니다. */
-  const SITE = {
-    bizNo: '810-11-01659',      // 사업자등록번호
-    address: '경기도 화성시 만세구 팔탄면 온천로 16-5',    // 사업장 주소
-    addressEn: '16-5, Oncheon-ro, Paltan-myeon, Manse-gu, Hwaseong-si, Gyeonggi-do, Republic of Korea',    // 영어 화면에 나오는 주소
-    kakaoUrl: 'https://open.kakao.com/o/sZmRd63i',   // 카카오톡 1:1 오픈채팅 주소 (https://open.kakao.com/ 으로 시작)
-    blog: {         // 블로그에 올린 글의 주소 (https://로 시작)
-      kc: '',       // 1. 내 제품은 어떤 KC 인증을 받아야 할까
-      import: '',   // 2. 수입 전에 확인할 것
-      cost: '',     // 3. 비용과 기간
-      emc: ''       // 4. 전자파 시험 불합격
-    }
+  /* 사업자번호, 주소, 카카오톡, 블로그 주소는 config.js 에서 채웁니다. */
+  const SITE = window.SITE || { blog: {} };
+  const saved = {   // 다른 페이지로 넘어가도 언어와 문의 유형이 이어지게 기억
+    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* 저장이 막힌 브라우저 */ } }
   };
 
   /* 문의 유형별 양식 (위 버튼 순서와 같음) */
@@ -772,6 +780,10 @@
         el.innerHTML = el.dataset[lang];
       }
     });
+    document.querySelectorAll('.card-link').forEach(a => {
+      a.setAttribute('href', a.getAttribute('href').split('?')[0] + (lang === 'en' ? '?lang=en' : ''));
+    });
+    saved.set('lang', lang);
     showBizInfo();
     showForm();
   }
@@ -832,8 +844,12 @@
     if (e.target.closest('img')) e.preventDefault();
   });
 
-  /* 주소 끝에 ?lang=en 을 붙이면 영어로 열림 */
-  setLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko');
+  /* 주소 끝에 ?lang=en 을 붙이면 영어로, ?topic=0~3 을 붙이면 그 문의 유형으로 열림 */
+  const query = new URLSearchParams(location.search);
+  setLang((query.get('lang') || saved.get('lang')) === 'en' ? 'en' : 'ko');
+  const wanted = query.get('topic') || saved.get('topic');
+  if (/^[0-3]$/.test(wanted)) pickTopic(Number(wanted));
+  saved.set('topic', '');
 </script>
 </body>
 </html>

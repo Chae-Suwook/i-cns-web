@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ko="EMC 디버깅, 인증 변경·파생모델, KOLAS 자문 | 씨엔에스" data-en="EMC Debugging, Certificate Changes, KOLAS Advisory | CNS">EMC 디버깅, 인증 변경·파생모델, KOLAS 자문 | 씨엔에스</title>
+  <meta name="description" content="EMC 불합격 원인을 좁히는 순서, IP65·신뢰성 시험 연계, 인증 변경과 파생모델, 정지 보완, ISO/IEC 17025·KOLAS 준비 자문을 안내합니다." data-ko="EMC 불합격 원인을 좁히는 순서, IP65·신뢰성 시험 연계, 인증 변경과 파생모델, 정지 보완, ISO/IEC 17025·KOLAS 준비 자문을 안내합니다." data-en="Narrowing down EMC failures, IP65 and reliability test coordination, certificate changes, derivative models, suspension recovery and ISO/IEC 17025 advisory.">
+  <link rel="canonical" href="https://www.i-cns.com/debugging.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="씨엔에스(CNS)">
+  <meta property="og:title" content="EMC 디버깅, 인증 변경·파생모델, KOLAS 자문 | 씨엔에스">
+  <meta property="og:description" content="EMC 불합격 원인을 좁히는 순서, IP65·신뢰성 시험 연계, 인증 변경과 파생모델, 정지 보완, ISO/IEC 17025·KOLAS 준비 자문을 안내합니다.">
+  <meta property="og:url" content="https://www.i-cns.com/debugging.html">
+  <meta property="og:image" content="https://www.i-cns.com/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
+  <link href="detail.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="wrap hdr">
+    <a href="index.html" class="brand" aria-label="씨엔에스 Certification Network Service">
+      <img src="logo.webp" width="690" height="220" alt="씨엔에스 Certification Network Service" class="brand-lockup">
+    </a>
+    <nav>
+      <a href="index.html#scope" data-ko="업무분야" data-en="Scope">업무분야</a>
+      <a href="index.html#process" data-ko="진행절차" data-en="Process">진행절차</a>
+      <a href="index.html#guide" data-ko="인증안내" data-en="Guide">인증안내</a>
+      <a href="index.html#faq" data-ko="자료안내" data-en="FAQ">자료안내</a>
+      <div class="lang" role="group" aria-label="언어 선택 / Language">
+        <button type="button" class="active" data-lang="ko" aria-pressed="true">KR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="index.html?topic=1#contact" data-topic="1" class="hdr-cta" data-ko="문의하기" data-en="Contact">문의하기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="d-hero">
+    <div class="wrap d-hero-in">
+      <div>
+        <a href="index.html#scope" class="d-back" data-ko="← 핵심 업무 분야로 돌아가기" data-en="← Back to Core Services">← 핵심 업무 분야로 돌아가기</a>
+        <span class="card-tag">ENGINEERING</span>
+        <h1 data-ko="디버깅 &amp; 사후대응" data-en="Debugging &amp; Advisory">디버깅 &amp; 사후대응</h1>
+        <p data-ko="시험에서 떨어졌거나, 인증받은 제품을 바꿔야 하거나, 시험기관 인정을 준비할 때 돕습니다." data-en="Support when a test fails, when a certified product has to change, or when a laboratory prepares for accreditation.">시험에서 떨어졌거나, 인증받은 제품을 바꿔야 하거나, 시험기관 인정을 준비할 때 돕습니다.</p>
+        <div class="actions">
+          <a href="index.html?topic=1#contact" data-topic="1" class="btn-red" data-ko="상담·견적 문의 →" data-en="Request Quote →">상담·견적 문의 →</a>
+          <a class="btn-light" data-kakao target="_blank" rel="noopener" hidden data-ko="카카오톡으로 문의하기" data-en="Chat on KakaoTalk">카카오톡으로 문의하기</a>
+        </div>
+      </div>
+      <img src="lab.webp" width="960" height="720" alt="계측기로 회로 기판을 점검하는 모습">
+    </div>
+  </div>
+  <nav class="d-jump" aria-label="이 페이지의 내용 / On this page"><div class="wrap"><a href="#emc" data-ko="EMC 디버깅" data-en="EMC debugging">EMC 디버깅</a><a href="#ip" data-ko="IP65·신뢰성" data-en="IP65 &amp; reliability">IP65·신뢰성</a><a href="#change" data-ko="변경·파생·정지" data-en="Changes &amp; suspension">변경·파생·정지</a><a href="#kolas" data-ko="17025·KOLAS" data-en="17025 &amp; KOLAS">17025·KOLAS</a></div></nav>
+
+  <section id="emc">
+    <div class="wrap">
+      <div class="d-head"><h2 data-ko="EMC 사전검증과 노이즈 디버깅" data-en="EMC pre-testing and noise debugging">EMC 사전검증과 노이즈 디버깅</h2>
+      <p data-ko="원인을 모른 채 대책부터 붙이면 부품값만 늘고 다시 떨어질 수 있습니다. 먼저 원인을 좁힙니다." data-en="Adding countermeasures without knowing the cause raises cost and can still end in another failure. We narrow down the cause first.">원인을 모른 채 대책부터 붙이면 부품값만 늘고 다시 떨어질 수 있습니다. 먼저 원인을 좁힙니다.</p></div>
+      <dl class="d-rows">
+        <div><dt data-ko="전도성 방해" data-en="Conducted emission">전도성 방해</dt><dd><p data-ko="150 kHz~30 MHz에서 전원선을 타고 나가는 노이즈입니다. 전원 회로, 어댑터, 입력 필터를 먼저 봅니다." data-en="Noise leaving through the power line from 150 kHz to 30 MHz. The power circuit, adapter and input filter come first.">150 kHz~30 MHz에서 전원선을 타고 나가는 노이즈입니다. 전원 회로, 어댑터, 입력 필터를 먼저 봅니다.</p></dd></div>
+        <div><dt data-ko="방사성 방해" data-en="Radiated emission">방사성 방해</dt><dd><p data-ko="30 MHz 이상에서 공기 중으로 퍼지는 노이즈입니다. 클럭, 케이블, 기판 배선, 접지를 먼저 봅니다." data-en="Noise radiated through the air at 30 MHz and above. Clocks, cables, board routing and grounding come first.">30 MHz 이상에서 공기 중으로 퍼지는 노이즈입니다. 클럭, 케이블, 기판 배선, 접지를 먼저 봅니다.</p></dd></div>
+        <div><dt data-ko="내성" data-en="Immunity">내성</dt><dd><p data-ko="정전기나 서지 같은 외부 자극을 견디는지 봅니다. 커넥터, 버튼, 외함 틈, 리셋 회로를 먼저 봅니다." data-en="Whether the product withstands disturbances such as static discharge and surges. Connectors, buttons, enclosure gaps and reset circuits come first.">정전기나 서지 같은 외부 자극을 견디는지 봅니다. 커넥터, 버튼, 외함 틈, 리셋 회로를 먼저 봅니다.</p></dd></div>
+      </dl>
+      <h3 class="d-sub" data-ko="좁혀 가는 순서" data-en="How the cause is narrowed down">좁혀 가는 순서</h3>
+      <ol class="d-steps">
+        <li><div><h3 data-ko="결과 확인" data-en="Read the result">결과 확인</h3><p data-ko="몇 MHz에서 기준을 얼마나 넘었는지, 시험 때 배치가 어땠는지 확인합니다." data-en="Check which frequencies exceeded the limit, by how much, and how the product was set up.">몇 MHz에서 기준을 얼마나 넘었는지, 시험 때 배치가 어땠는지 확인합니다.</p></div></li>
+        <li><div><h3 data-ko="재현" data-en="Reproduce">재현</h3><p data-ko="떨어졌을 때의 동작 모드를 그대로 재현합니다." data-en="Reproduce the operating mode in which the product failed.">떨어졌을 때의 동작 모드를 그대로 재현합니다.</p></div></li>
+        <li><div><h3 data-ko="하나씩 바꾸기" data-en="Change one thing at a time">하나씩 바꾸기</h3><p data-ko="케이블, 어댑터, 기능을 한 번에 하나씩 바꾸며 변화를 기록합니다." data-en="Change the cable, adapter or function one at a time and record the effect.">케이블, 어댑터, 기능을 한 번에 하나씩 바꾸며 변화를 기록합니다.</p></div></li>
+        <li><div><h3 data-ko="양산할 수 있는 대책" data-en="Fixes that can be produced">양산할 수 있는 대책</h3><p data-ko="찾은 원인에 맞는 대책을 고르고, 공장에서도 똑같이 조립할 수 있는지 봅니다." data-en="Choose a fix that matches the cause and check that the factory can build it the same way.">찾은 원인에 맞는 대책을 고르고, 공장에서도 똑같이 조립할 수 있는지 봅니다.</p></div></li>
+      </ol>
+      <div class="actions d-cta"><a href="index.html?topic=1#contact" data-topic="1" class="btn-red" data-ko="디버깅 문의하기 →" data-en="Ask about debugging →">디버깅 문의하기 →</a></div>
+    </div>
+  </section>
+
+  <section id="ip" class="soft">
+    <div class="wrap">
+      <div class="d-head"><h2 data-ko="IP65 방수방진과 신뢰성 시험" data-en="IP65 and reliability testing">IP65 방수방진과 신뢰성 시험</h2>
+      <p data-ko="제품을 쓸 환경에 맞는 시험을 정하고 시험기관과 연계합니다." data-en="We select tests that fit where the product will be used and coordinate with a laboratory.">제품을 쓸 환경에 맞는 시험을 정하고 시험기관과 연계합니다.</p></div>
+      <ul class="d-list">
+        <li data-ko="IP 등급의 앞 숫자는 먼지 같은 고체, 뒤 숫자는 물에 대한 보호 수준입니다." data-en="In an IP code, the first digit is protection against solids such as dust, and the second is protection against water.">IP 등급의 앞 숫자는 먼지 같은 고체, 뒤 숫자는 물에 대한 보호 수준입니다.</li>
+        <li data-ko="앞 숫자 6은 먼지가 안으로 들어가지 않는 수준을 뜻합니다." data-en="A first digit of 6 means that no dust gets inside.">앞 숫자 6은 먼지가 안으로 들어가지 않는 수준을 뜻합니다.</li>
+        <li data-ko="외함의 틈, 케이블 인입부, 버튼처럼 새기 쉬운 곳은 시험 전에 먼저 확인하는 편이 좋습니다." data-en="It helps to check likely leak points such as enclosure gaps, cable entries and buttons before the test.">외함의 틈, 케이블 인입부, 버튼처럼 새기 쉬운 곳은 시험 전에 먼저 확인하는 편이 좋습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="change">
+    <div class="wrap">
+      <div class="d-head"><h2 data-ko="인증 변경, 파생모델, 정지 대응" data-en="Certificate changes, derivative models and suspension">인증 변경, 파생모델, 정지 대응</h2>
+      <p data-ko="인증은 받은 뒤에도 관리가 필요합니다." data-en="Certificates need attention after they are issued, too.">인증은 받은 뒤에도 관리가 필요합니다.</p></div>
+      <dl class="d-rows">
+        <div><dt data-ko="부품·회로 변경" data-en="Parts or circuit changes">부품·회로 변경</dt><dd><p data-ko="원칙적으로 변경 절차를 확인해야 합니다. 어떤 변경인지에 따라 재시험 여부가 갈리므로 바꾸기 전에 보는 편이 좋습니다." data-en="As a rule, check the change procedure. Whether a retest is needed depends on the change, so it is best to check before making it.">원칙적으로 변경 절차를 확인해야 합니다. 어떤 변경인지에 따라 재시험 여부가 갈리므로 바꾸기 전에 보는 편이 좋습니다.</p></dd></div>
+        <div><dt data-ko="파생모델 추가" data-en="Derivative models">파생모델 추가</dt><dd><p data-ko="기본모델과 무엇이 다른지 비교해 추가할 시험과 서류를 정리합니다." data-en="We compare the new model with the basic model and define the extra tests and documents.">기본모델과 무엇이 다른지 비교해 추가할 시험과 서류를 정리합니다.</p></dd></div>
+        <div><dt data-ko="인증 정지" data-en="Suspension">인증 정지</dt><dd><p data-ko="통보받은 내용을 바탕으로 보완할 항목과 순서를 정리하고 대응을 돕습니다." data-en="We organize what has to be corrected, and in what order, based on the notice you received, and support the response.">통보받은 내용을 바탕으로 보완할 항목과 순서를 정리하고 대응을 돕습니다.</p></dd></div>
+      </dl>
+      <div class="actions d-cta"><a href="index.html?topic=2#contact" data-topic="2" class="btn-red" data-ko="변경·파생 문의하기 →" data-en="Ask about a change →">변경·파생 문의하기 →</a></div>
+    </div>
+  </section>
+
+  <section id="kolas" class="soft">
+    <div class="wrap">
+      <div class="d-head"><h2 data-ko="ISO/IEC 17025·KOLAS 인정 준비 자문" data-en="ISO/IEC 17025 and KOLAS accreditation advisory">ISO/IEC 17025·KOLAS 인정 준비 자문</h2>
+      <p data-ko="KOLAS는 시험·교정기관 등의 능력을 공식으로 인정하는 국내 제도입니다. 공인시험기관 인정은 아래 순서로 진행됩니다." data-en="KOLAS is the Korean scheme that formally accredits the competence of testing, calibration and other bodies. Accreditation of a testing laboratory follows these steps.">KOLAS는 시험·교정기관 등의 능력을 공식으로 인정하는 국내 제도입니다. 공인시험기관 인정은 아래 순서로 진행됩니다.</p></div>
+      <ol class="d-steps">
+        <li><div><h3 data-ko="신청" data-en="Application">신청</h3><p data-ko="인정받을 분야와 범위를 정해 신청서와 품질 문서를 냅니다." data-en="Define the field and scope, and submit the application with the quality documents.">인정받을 분야와 범위를 정해 신청서와 품질 문서를 냅니다.</p></div></li>
+        <li><div><h3 data-ko="문서심사" data-en="Document review">문서심사</h3><p data-ko="품질 문서가 인정기준에 맞는지 심사받고 부족한 점을 보완합니다." data-en="The quality documents are reviewed against the criteria, and gaps are corrected.">품질 문서가 인정기준에 맞는지 심사받고 부족한 점을 보완합니다.</p></div></li>
+        <li><div><h3 data-ko="현장평가" data-en="On-site assessment">현장평가</h3><p data-ko="평가반이 방문해 면담, 입회시험, 기록 확인으로 평가합니다." data-en="An assessment team visits and evaluates through interviews, witnessed tests and records.">평가반이 방문해 면담, 입회시험, 기록 확인으로 평가합니다.</p></div></li>
+        <li><div><h3 data-ko="심의와 공고" data-en="Decision and notice">심의와 공고</h3><p data-ko="인정위원회의 심의를 거쳐 인정되면 공고됩니다." data-en="After deliberation by the accreditation committee, the accreditation is announced.">인정위원회의 심의를 거쳐 인정되면 공고됩니다.</p></div></li>
+      </ol>
+      <p class="d-note" data-ko="인정의 유효기간은 4년이며, 그 사이에 정기 사후관리를 받습니다." data-en="Accreditation is valid for four years, with regular surveillance in between.">인정의 유효기간은 4년이며, 그 사이에 정기 사후관리를 받습니다.</p>
+      <div class="actions d-cta"><a href="index.html?topic=3#contact" data-topic="3" class="btn-red" data-ko="17025 자문 문의하기 →" data-en="Ask about 17025 advisory →">17025 자문 문의하기 →</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="d-head"><h2 data-ko="먼저 이것만 알려 주세요" data-en="What to send first">먼저 이것만 알려 주세요</h2></div>
+      <ul class="d-list">
+        <li data-ko="디버깅: 시험 결과 그래프, 시험 때 배치 사진, 회로도" data-en="Debugging: the result graph, photos of the test setup and the schematic">디버깅: 시험 결과 그래프, 시험 때 배치 사진, 회로도</li>
+        <li data-ko="변경·파생: 기존 인증번호와 바뀌는 부분" data-en="Changes and derivatives: the existing certificate number and what is changing">변경·파생: 기존 인증번호와 바뀌는 부분</li>
+        <li data-ko="인증 정지: 받은 통보 내용과 인증번호" data-en="Suspension: the notice you received and the certificate number">인증 정지: 받은 통보 내용과 인증번호</li>
+        <li data-ko="17025 자문: 시험 분야와 현재 준비 상황" data-en="17025 advisory: the testing field and how far you have got">17025 자문: 시험 분야와 현재 준비 상황</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="d-end">
+    <div class="wrap">
+      <h2 data-ko="어떤 인증이 필요한지 몰라도 괜찮습니다" data-en="Not sure what you need yet? Ask anyway">어떤 인증이 필요한지 몰라도 괜찮습니다</h2>
+      <p data-ko="제품 이름과 전원 방식, 무선 기능, 판매할 나라만 알려 주셔도 검토를 시작할 수 있습니다." data-en="The product name, power source, wireless functions and target countries are enough to start a review.">제품 이름과 전원 방식, 무선 기능, 판매할 나라만 알려 주셔도 검토를 시작할 수 있습니다.</p>
+      <div class="actions">
+        <a href="index.html?topic=1#contact" data-topic="1" class="btn-red" data-ko="상담·견적 문의 →" data-en="Request Quote →">상담·견적 문의 →</a>
+        <a class="btn-light" data-kakao target="_blank" rel="noopener" hidden data-ko="카카오톡으로 문의하기" data-en="Chat on KakaoTalk">카카오톡으로 문의하기</a>
+        <a href="index.html#scope" class="btn-light" data-ko="← 핵심 업무 분야로" data-en="← Core Services">← 핵심 업무 분야로</a>
+      </div>
+      <div class="others">
+        <a class="other" href="kc.html"><img src="kc.webp" width="960" height="720" loading="lazy" alt=""><span><strong data-ko="국내 인증 (KC)" data-en="KC Certification">국내 인증 (KC)</strong><em data-ko="자세히 보기 →" data-en="Learn more →">자세히 보기 →</em></span></a>
+        <a class="other" href="global.html"><img src="global.webp" width="960" height="720" loading="lazy" alt=""><span><strong data-ko="해외 인증 &amp; CB" data-en="Global &amp; CB">해외 인증 &amp; CB</strong><em data-ko="자세히 보기 →" data-en="Learn more →">자세히 보기 →</em></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap ftr">
+    <div class="ftr-main">
+      <div data-ko="씨엔에스 (Certification Network Service) | 대표 채수욱 | www.i-cns.com" data-en="CNS (Certification Network Service) | www.i-cns.com">씨엔에스 (Certification Network Service) | 대표 채수욱 | www.i-cns.com</div>
+      <div id="bizInfo" hidden></div>
+      <div data-ko="씨엔에스는 인증 컨설팅 업체입니다. 시험과 인증서 발급은 제품에 맞는 시험·인증기관과 연계해 진행합니다." data-en="CNS is a certification consultancy. Testing and certificate issuance are carried out by the testing and certification bodies suited to your product.">씨엔에스는 인증 컨설팅 업체입니다. 시험과 인증서 발급은 제품에 맞는 시험·인증기관과 연계해 진행합니다.</div>
+    </div>
+    <div>&copy; 2027 CNS. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="call" href="tel:+821047307645" data-ko="전화하기" data-en="Call">전화하기</a>
+  <a href="index.html?topic=1#contact" data-topic="1" class="ask" data-ko="문의 남기기" data-en="Write to us">문의 남기기</a>
+</div>
+
+<script src="config.js"></script>
+<script src="detail.js"></script>
+</body>
+</html>
