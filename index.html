@@ -3,11 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-ko="씨엔에스 (CNS) | Certification Network Service" data-en="CNS | Certification Network Service">씨엔에스 (CNS) | Certification Network Service</title>
-  <meta name="description" content="KC · FCC · CE · CB 인증 컨설팅 및 시험·디버깅 기술 지원" data-ko="KC · FCC · CE · CB 인증 컨설팅 및 시험·디버깅 기술 지원" data-en="KC, FCC, CE, and CB certification consulting, testing, and debugging support.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <title data-ko="씨엔에스(CNS) | KC·FCC·CE 인증 컨설팅, EMC 디버깅" data-en="CNS | KC, FCC, CE Certification Consulting &amp; EMC Debugging in Korea">씨엔에스(CNS) | KC·FCC·CE 인증 컨설팅, EMC 디버깅</title>
+  <meta name="description" content="KC·FCC·CE·CB 인증 컨설팅 업체 씨엔에스. 필요한 인증 정리, 시험 일정 설계, EMC 노이즈 디버깅, 파생모델과 인증 변경까지 돕습니다." data-ko="KC·FCC·CE·CB 인증 컨설팅 업체 씨엔에스. 필요한 인증 정리, 시험 일정 설계, EMC 노이즈 디버깅, 파생모델과 인증 변경까지 돕습니다." data-en="Certification consulting in Korea for KC, FCC, CE and CB: test planning, EMC noise debugging, derivative models and certificate changes.">
+  <link rel="canonical" href="https://www.i-cns.com/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <!-- 카카오톡 등으로 주소를 공유할 때 보이는 제목, 설명, 그림 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="씨엔에스(CNS)">
+  <meta property="og:title" content="씨엔에스(CNS) | KC·해외 인증 컨설팅, EMC 디버깅">
+  <meta property="og:description" content="필요한 인증 정리부터 시험 일정, 노이즈 디버깅, 인증 변경까지 돕는 인증 컨설팅 업체입니다.">
+  <meta property="og:url" content="https://www.i-cns.com/">
+  <meta property="og:image" content="https://www.i-cns.com/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"씨엔에스","alternateName":["CNS","Certification Network Service"],"url":"https://www.i-cns.com/","logo":"https://www.i-cns.com/icon-180.png","email":"cns@i-cns.com","telephone":"+82-31-831-8438","description":"KC·FCC·CE·CB 인증 컨설팅 및 EMC 디버깅 지원"}
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" rel="stylesheet">
   <style>
     :root {
       --red: #B71C1C;
@@ -25,7 +42,8 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    :focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
     body {
       font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
       color: var(--ink);
@@ -62,13 +80,11 @@
       padding: 4px 0;
     }
     .brand-lockup {
-      height: 70px;
+      height: 62px;
       width: auto;
       max-width: 480px;
       object-fit: contain;
       object-position: left center;
-      transform: scale(1.12); /* 이미지 자체 여백이 많을 때만 살짝 확대 */
-      transform-origin: left center;
     }
 
     nav { display: flex; align-items: center; gap: 24px; font-size: 0.92rem; font-weight: 600; color: var(--sub); }
@@ -92,27 +108,18 @@
     }
     .hero-media {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      opacity: 1;
+      object-position: right center;
     }
+    /* 글자가 놓이는 왼쪽은 흰 배경에 가깝게, 오른쪽은 사진이 보이게 */
     .hero-scrim {
       position: absolute; inset: 0;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.35) 42%, rgba(255, 255, 255, 0.05) 100%);
+      background: linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.95) 46%, rgba(255,255,255,0.55) 64%, rgba(255,255,255,0) 84%);
     }
-    .hero-inner { position: relative; z-index: 2; padding: 84px 0; max-width: 660px; }
-    .kicker {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 4px;
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(183, 28, 28, 0.35);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      color: var(--red); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em;
-      margin-bottom: 20px;
-    }
-    .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #D32F2F; }
-    .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.03em; margin-bottom: 20px; color: #0F172A; text-shadow: 0 1px 2px rgba(255,255,255,0.8); }
-    .hero p { font-size: 1.05rem; color: #0F172A; font-weight: 600; margin-bottom: 32px; max-width: 580px; line-height: 1.65; text-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(255, 255, 255, 0.9); }
+    .hero-inner { position: relative; z-index: 2; width: 100%; padding-top: 84px; padding-bottom: 84px; }
+    .hero-text { max-width: 600px; }
+    .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.03em; margin-bottom: 20px; color: #0F172A; }
+    .hero p { font-size: 1.05rem; color: #1F2937; font-weight: 500; margin-bottom: 32px; max-width: 580px; line-height: 1.65; }
     .actions { display: flex; flex-wrap: wrap; gap: 14px; }
     .btn-red { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 6px; background: linear-gradient(135deg, var(--red-bright) 0%, var(--red) 100%); color: var(--bg); font-weight: 800; font-size: 0.96rem; box-shadow: 0 4px 14px rgba(183, 28, 28, 0.3); }
     .btn-red:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(183, 28, 28, 0.4); }
@@ -125,6 +132,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px 20px;
+      max-width: 1132px;
       padding: 16px;
       background: var(--bg);
       border: 1px solid #CBD5E1;
@@ -173,6 +181,25 @@
 
     /* ===== 3 Photo Cards ===== */
     .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .role-note {
+      margin-top: 28px; padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius-md);
+      background: var(--bg-soft); font-size: 0.96rem; color: var(--sub);
+    }
+
+    /* ===== Guide ===== */
+    .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .guide {
+      display: flex; flex-direction: column; gap: 12px; padding: 28px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    }
+    .guide h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+    .guide > p { font-size: 0.96rem; color: var(--sub); }
+    .guide ul { padding-left: 1.15em; display: grid; gap: 6px; font-size: 0.94rem; color: var(--sub); }
+    .guide li::marker { color: var(--red-bright); }
+    .guide-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: auto; padding-top: 6px; }
+    .guide-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.94rem; font-weight: 700; color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+    .guide-links a:hover { color: var(--red-bright); }
+    [hidden] { display: none !important; }
     .card {
       background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
       display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(17, 24, 39, 0.04);
@@ -238,12 +265,12 @@
       padding: 72px 0;
       border-top: 1px solid var(--line);
     }
-    .contact-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 40px; align-items: center; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 40px; align-items: start; }
     .contact h2 { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--ink); }
     .contact p { font-size: 0.96rem; color: var(--sub); margin-bottom: 24px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .chip {
-      padding: 9px 14px; border-radius: 6px; font-size: 0.84rem; font-weight: 700;
+      padding: 9px 16px; min-height: 44px; border-radius: 6px; font-size: 0.9rem; font-weight: 700;
       background: var(--bg); color: var(--sub);
       border: 1px solid #CBD5E1; transition: all 0.2s;
     }
@@ -252,6 +279,15 @@
       background: var(--ink); border-color: var(--ink);
       color: var(--bg); box-shadow: 0 4px 10px rgba(17, 24, 39, 0.15);
     }
+    .inq-label { display: block; font-size: 0.92rem; font-weight: 700; margin-bottom: 8px; }
+    .inq-text {
+      display: block; width: 100%; min-height: 236px; padding: 14px 16px; resize: vertical;
+      font: inherit; font-size: 1rem; line-height: 1.7; color: var(--ink);
+      background: var(--bg); border: 1px solid #94A3B8; border-radius: 8px;
+    }
+    .contact .inq-hint { font-size: 0.88rem; margin: 10px 0 18px; }
+    .contact .inq-status { min-height: 1.6em; font-size: 0.9rem; font-weight: 700; margin: 12px 0 0; color: #166534; }
+    .contact .btn-red, .contact .btn-light { min-height: 48px; }
     .info-card {
       background: var(--bg);
       border: 1px solid #CBD5E1;
@@ -271,15 +307,17 @@
     }
     .info-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 12px; border-bottom: 1px solid var(--line);
+      padding-bottom: 8px; border-bottom: 1px solid var(--line); gap: 12px;
     }
     .info-row:last-child { border-bottom: none; padding-bottom: 0; }
     .info-row span { font-size: 0.84rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .info-row strong { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+    .info-row a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: #CBD5E1; text-underline-offset: 4px; }
+    .info-row a:hover { color: var(--red-bright); text-decoration-color: currentColor; }
+    .info-row strong { font-size: 1rem; font-weight: 700; color: var(--ink); }
     .info-row .role-prefix { font-size: 0.8em; font-weight: 500; color: var(--muted); margin-right: 3px; }
     .email-addr { text-transform: lowercase; }
     .copy {
-      padding: 5px 11px; border-radius: 5px;
+      padding: 5px 13px; min-height: 36px; border-radius: 5px;
       border: 1px solid #CBD5E1;
       background: var(--bg-soft); color: var(--sub);
       font-size: 0.76rem; font-weight: 700;
@@ -294,19 +332,57 @@
       font-size: 0.82rem;
       border-top: 1px solid var(--line);
     }
-    .ftr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .ftr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 32px; line-height: 1.8; }
+    .ftr-main { max-width: 760px; }
+
+    /* ===== 휴대폰 하단 문의 막대 ===== */
+    .callbar { display: none; }
 
     @media (max-width: 920px) {
-      .cards-3, .proc-grid, .contact-grid, .specs-bar-inner { grid-template-columns: 1fr; }
+      .cards-3, .proc-grid, .contact-grid, .specs-bar-inner, .guide-grid { grid-template-columns: minmax(0, 1fr); }
+      .specs-bar-inner { width: calc(100% - 48px); }
       .spec-item span { flex: 0 0 auto; text-align: left; }
-      .hero { padding: 56px 0; }
+      /* 좁은 화면에서는 글 아래에 사진을 따로 보여 줌 */
+      .hero { padding: 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; background: var(--bg); }
+      .hero-inner { order: 1; padding-top: 48px; padding-bottom: 36px; }
+      .hero-media { order: 2; position: static; height: auto; aspect-ratio: 16 / 9; }
+      .hero-scrim { display: none; }
+      section { padding: 64px 0; }
+      .contact { padding: 56px 0; }
     }
     @media (max-width: 640px) {
+      html { scroll-padding-top: 84px; }
+      body { padding-bottom: 68px; }
+      .wrap { padding-left: 20px; padding-right: 20px; }
+      .specs-bar-inner { width: calc(100% - 40px); padding: 12px; }
       .hdr { height: 72px; gap: 10px; }
-      .brand-lockup { height: 40px; max-width: 240px; }
+      .brand-lockup { height: 42px; max-width: 200px; }
       nav { gap: 10px; }
       nav a:not(.hdr-cta) { display: none; }
-      .hdr-cta { padding: 8px 12px; font-size: 0.8rem; }
+      .hdr-cta { padding: 10px 12px; font-size: 0.8rem; }
+      .lang button { padding: 8px 10px; }
+      .hero h1 { font-size: 2rem; }
+      .spec-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
+      .spec-item span { margin-left: 0; }
+      .guide { padding: 22px 20px; }
+      .info-card { padding: 22px 18px; }
+      .actions > * { justify-content: center; }
+      .contact .actions > * { flex: 1 1 100%; }
+      .callbar {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 12px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+        background: var(--bg); border-top: 1px solid #CBD5E1;
+      }
+      .callbar a { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 6px; font-weight: 800; font-size: 1rem; }
+      .callbar .call { background: var(--red); color: var(--bg); }
+      .callbar .ask { background: var(--bg); border: 1px solid #94A3B8; color: var(--ink); }
+    }
+    @media (max-width: 350px) {
+      .hdr-cta { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
@@ -315,15 +391,16 @@
 <header>
   <div class="wrap hdr">
     <a href="#" class="brand" aria-label="씨엔에스 Certification Network Service">
-      <img src="logo-full.png" alt="씨엔에스 Certification Network Service" class="brand-lockup">
+      <img src="logo.webp" width="690" height="220" alt="씨엔에스 Certification Network Service" class="brand-lockup">
     </a>
     <nav>
       <a href="#scope" data-ko="업무분야" data-en="Scope">업무분야</a>
       <a href="#process" data-ko="진행절차" data-en="Process">진행절차</a>
+      <a href="#guide" data-ko="인증안내" data-en="Guide">인증안내</a>
       <a href="#faq" data-ko="자료안내" data-en="FAQ">자료안내</a>
-      <div class="lang">
-        <button type="button" class="active" data-lang="ko">KR</button>
-        <button type="button" data-lang="en">EN</button>
+      <div class="lang" role="group" aria-label="언어 선택 / Language">
+        <button type="button" class="active" data-lang="ko" aria-pressed="true">KR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <a href="#contact" class="hdr-cta" data-ko="문의하기" data-en="Contact">문의하기</a>
     </nav>
@@ -331,18 +408,16 @@
 </header>
 
 <section class="hero">
-  <img class="hero-media" src="hero.png" alt="CNS Certification Consulting">
+  <img class="hero-media" src="hero.webp" width="1920" height="1080" alt="">
   <div class="hero-scrim"></div>
   <div class="wrap hero-inner">
-    <h1 data-ko="시험소 실무 기반의<br>인증 컨설팅 &amp; 기술 대응" data-en="Lab-Grounded Certification<br>&amp; Debugging Support">
-      시험소 실무 기반의<br>인증 컨설팅 &amp; 기술 대응
-    </h1>
-    <p data-ko="다년간의 시험소 실무 경력으로 규격 해석부터 사전검증·노이즈 디버깅, 파생모델 추가, 인증 변경·정지 이슈까지 현장에서 바로 통하는 실무 해법을 제공합니다." data-en="From regulatory interpretation and pre-test debugging to derivative models, certificate modifications, and suspension recovery.">
-      다년간의 시험소 실무 경력으로 규격 해석부터 사전검증·노이즈 디버깅, 파생모델 추가, 인증 변경·정지 이슈까지 현장에서 바로 통하는 실무 해법을 제공합니다.
-    </p>
-    <div class="actions">
-      <a href="#contact" class="btn-red" data-ko="상담·견적 문의 →" data-en="Request Quote →">상담·견적 문의 →</a>
-      <a href="#scope" data-ko="대응 분야 보기" data-en="Explore Scope">대응 분야 보기</a>
+    <div class="hero-text">
+      <h1 data-ko="KC·해외 인증 컨설팅<br>&amp; EMC 디버깅" data-en="Certification Consulting<br>&amp; EMC Debugging">KC·해외 인증 컨설팅<br>&amp; EMC 디버깅</h1>
+      <p data-ko="시험·인증 실무 경험을 바탕으로 규격 해석부터 사전검증·노이즈 디버깅, 파생모델 추가, 인증 변경·정지 이슈까지 현장에서 바로 통하는 실무 해법을 제공합니다." data-en="Hands-on support for the Korean and global markets, from regulatory interpretation and pre-test debugging to derivative models, certificate modifications, and suspension recovery.">시험·인증 실무 경험을 바탕으로 규격 해석부터 사전검증·노이즈 디버깅, 파생모델 추가, 인증 변경·정지 이슈까지 현장에서 바로 통하는 실무 해법을 제공합니다.</p>
+      <div class="actions">
+        <a href="#contact" class="btn-red" data-ko="상담·견적 문의 →" data-en="Request Quote →">상담·견적 문의 →</a>
+        <a href="#scope" class="btn-light" data-ko="대응 분야 보기" data-en="Explore Scope">대응 분야 보기</a>
+      </div>
     </div>
   </div>
 </section>
@@ -371,21 +446,21 @@
     <div class="cards-3">
       <article class="card">
         <div class="card-thumb">
-          <img src="kc.png" alt="국내 인증 KC">
+          <img src="kc.webp" width="960" height="720" loading="lazy" alt="KC 마크">
         </div>
         <div class="card-body">
           <span class="card-tag">KOREA</span>
           <h3 data-ko="국내 인증 (KC)" data-en="KC Certification">국내 인증 (KC)</h3>
-          <p data-ko="방송통신기자재 전자파·무선 적합성평가, 전기용품 안전인증·확인(KC 62368-1, 60335), 에너지효율 및 IP65 대응." data-en="EMC, RF, safety (62368-1, 60335), energy efficiency, and IP65 testing.">
-            방송통신기자재 전자파·무선 적합성평가, 전기용품 안전인증·확인(KC 62368-1, 60335), 에너지효율 및 IP65 대응.
+          <p data-ko="방송통신기자재 전자파·무선 적합성평가, 전기용품·생활용품 안전인증·안전확인·공급자적합성확인(KC 62368-1, 60335 등), 에너지효율 대응." data-en="EMC and RF conformity assessment, electrical and household product safety (KC 62368-1, 60335 and more), and energy efficiency.">
+            방송통신기자재 전자파·무선 적합성평가, 전기용품·생활용품 안전인증·안전확인·공급자적합성확인(KC 62368-1, 60335 등), 에너지효율 대응.
           </p>
-          <div class="pills"><span>EMC</span><span>RF</span><span>62368-1</span><span>IP65</span></div>
+          <div class="pills"><span>EMC</span><span>RF</span><span data-ko="전기안전" data-en="Safety">전기안전</span><span data-ko="에너지효율" data-en="Energy">에너지효율</span></div>
         </div>
       </article>
 
       <article class="card">
         <div class="card-thumb">
-          <img src="global.png" alt="해외 인증 & CB">
+          <img src="global.webp" width="960" height="720" loading="lazy" alt="CE, FCC 등 해외 인증 마크와 지구본">
         </div>
         <div class="card-body">
           <span class="card-tag">GLOBAL</span>
@@ -399,23 +474,24 @@
 
       <article class="card">
         <div class="card-thumb photo-thumb">
-          <img src="lab.png" alt="디버깅 & 사후관리">
+          <img src="lab.webp" width="960" height="720" loading="lazy" alt="계측기로 회로 기판을 점검하는 모습">
         </div>
         <div class="card-body">
-          <span class="card-tag">LAB &amp; ADVISORY</span>
+          <span class="card-tag">ENGINEERING</span>
           <h3 data-ko="디버깅 &amp; 사후대응" data-en="Debugging &amp; Advisory">디버깅 &amp; 사후대응</h3>
-          <p data-ko="사전검증 및 EMC 노이즈 디버깅 지원, 파생모델 추가, 인증 변경·정지 보완 대응, ISO/IEC 17025·KOLAS 자문." data-en="Pre-test debugging, certificate changes, suspension recovery, and ISO/IEC 17025 advisory.">
-            사전검증 및 EMC 노이즈 디버깅 지원, 파생모델 추가, 인증 변경·사후관리, ISO/IEC 17025·KOLAS 자문.
+          <p data-ko="사전검증 및 EMC 노이즈 디버깅 지원, IP65 방수방진·신뢰성 시험 연계, 파생모델 추가, 인증 변경·정지 보완 대응, ISO/IEC 17025·KOLAS 인정 준비 자문." data-en="Pre-test EMC debugging, IP65 and reliability test coordination, derivative models, certificate changes, suspension recovery, and advisory for ISO/IEC 17025 and KOLAS accreditation.">
+            사전검증 및 EMC 노이즈 디버깅 지원, IP65 방수방진·신뢰성 시험 연계, 파생모델 추가, 인증 변경·정지 보완 대응, ISO/IEC 17025·KOLAS 인정 준비 자문.
           </p>
           <div class="pills">
             <span data-ko="디버깅" data-en="Debugging">디버깅</span>
             <span data-ko="변경·파생" data-en="Modifications">변경·파생</span>
             <span data-ko="사후관리" data-en="Follow-up">사후관리</span>
-            <span>KOLAS</span>
+            <span data-ko="17025 자문" data-en="17025 Advisory">17025 자문</span>
           </div>
         </div>
       </article>
     </div>
+    <p class="role-note" data-ko="씨엔에스는 인증 컨설팅 업체입니다. 시험과 인증서 발급은 제품에 맞는 시험·인증기관과 연계해 진행합니다." data-en="CNS is a certification consultancy. Testing and certificate issuance are carried out by the testing and certification bodies suited to your product.">씨엔에스는 인증 컨설팅 업체입니다. 시험과 인증서 발급은 제품에 맞는 시험·인증기관과 연계해 진행합니다.</p>
   </div>
 </section>
 
@@ -452,7 +528,7 @@
 
     <div class="faq" id="faq">
       <details open>
-        <summary data-ko="견적·검토 요청 시 함께 보내주시면 좋은 자료" data-en="Recommended documents for faster review">견적·검토 요청 시 함께 보내주시면 빠른 자료</summary>
+        <summary data-ko="견적·검토 요청 시 함께 보내주시면 좋은 자료" data-en="Recommended documents for faster review">견적·검토 요청 시 함께 보내주시면 좋은 자료</summary>
         <div class="faq-body" data-ko="제품 사양서(스펙/정격), 회로도·블록도, 내장 무선모듈 인증 여부(KC/FCC ID 등), 외관 사진, 출시 일정 및 기존 인증번호(변경·파생 건의 경우)를 함께 보내주시면 신속히 검토해 회신드립니다." data-en="Please share product specs/ratings, schematics or block diagrams, embedded wireless module IDs (KC/FCC ID, etc.), external photos, target launch date, and existing certificate numbers (for modifications or derivative models) for a faster review and quote.">
           제품 사양서(스펙/정격), 회로도·블록도, 내장 무선모듈 인증 여부(KC/FCC ID 등), 외관 사진, 출시 일정 및 기존 인증번호(변경·파생 건의 경우)를 함께 보내주시면 신속히 검토해 회신드립니다.
         </div>
@@ -463,6 +539,79 @@
           네, 영문 기술 문서와 이메일 기반으로 해외 본사·제조사 엔지니어와 직접 샘플 구성, 시험 모드 설정, 보완 사항 및 일정 조율이 가능합니다.
         </div>
       </details>
+      <details>
+        <summary data-ko="어떤 인증이 필요한지 아직 모르는데 문의해도 되나요?" data-en="Can I ask before I know which approval I need?">어떤 인증이 필요한지 아직 모르는데 문의해도 되나요?</summary>
+        <div class="faq-body" data-ko="네. 제품 이름, 전원 방식, 무선 기능 유무, 판매할 나라, 희망 출시일 정도만 알려 주셔도 검토를 시작할 수 있습니다." data-en="Yes. The product name, power source, any wireless functions, target countries, and your preferred launch date are enough to start a review.">네. 제품 이름, 전원 방식, 무선 기능 유무, 판매할 나라, 희망 출시일 정도만 알려 주셔도 검토를 시작할 수 있습니다.</div>
+      </details>
+      <details>
+        <summary data-ko="씨엔에스가 직접 시험하고 인증서를 발급하나요?" data-en="Does CNS run the tests and issue certificates?">씨엔에스가 직접 시험하고 인증서를 발급하나요?</summary>
+        <div class="faq-body" data-ko="아닙니다. 씨엔에스는 인증 컨설팅 업체로, 필요한 인증과 시험 계획을 정리하고 시험·인증기관과의 진행과 보완을 돕습니다. 시험과 인증서 발급은 해당 기관에서 합니다." data-en="No. CNS is a consultancy. We define the approvals and test plan you need and support the process and corrective actions with the testing and certification bodies, which run the tests and issue the certificates.">아닙니다. 씨엔에스는 인증 컨설팅 업체로, 필요한 인증과 시험 계획을 정리하고 시험·인증기관과의 진행과 보완을 돕습니다. 시험과 인증서 발급은 해당 기관에서 합니다.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <small>Guide</small>
+        <h2 data-ko="처음 인증받을 때 많이 헷갈리는 것" data-en="Common Questions Before You Start">처음 인증받을 때 많이 헷갈리는 것</h2>
+      </div>
+    </div>
+    <div class="guide-grid">
+      <article class="guide">
+        <h3 data-ko="내 제품은 어떤 KC 인증을 받아야 할까요?" data-en="Which KC approval does my product need?">내 제품은 어떤 KC 인증을 받아야 할까요?</h3>
+        <p data-ko="전기를 쓰는 제품은 보통 전기안전과 전파(적합성평가)를 따로 확인해야 합니다." data-en="Products that use electricity usually need two separate checks: electrical safety and radio/EMC conformity assessment.">전기를 쓰는 제품은 보통 전기안전과 전파(적합성평가)를 따로 확인해야 합니다.</p>
+        <ul>
+          <li data-ko="전기안전은 위험도에 따라 안전인증, 안전확인, 공급자적합성확인으로 나뉩니다." data-en="Electrical safety has three routes depending on risk: safety certification, safety confirmation, and supplier conformity confirmation.">전기안전은 위험도에 따라 안전인증, 안전확인, 공급자적합성확인으로 나뉩니다.</li>
+          <li data-ko="무선 기능이 없어도 전자파 기준의 대상일 수 있습니다." data-en="EMC requirements can apply even when the product has no wireless function.">무선 기능이 없어도 전자파 기준의 대상일 수 있습니다.</li>
+          <li data-ko="어댑터와 충전지는 본체와 별도로 인증 여부를 확인하세요." data-en="Check the adapter and rechargeable battery separately from the main unit.">어댑터와 충전지는 본체와 별도로 인증 여부를 확인하세요.</li>
+        </ul>
+        <div class="guide-links">
+          <a href="#contact" data-pick="0" data-ko="내 제품으로 문의하기 →" data-en="Ask about my product →">내 제품으로 문의하기 →</a>
+          <a data-blog="kc" target="_blank" rel="noopener" hidden data-ko="블로그에서 자세히 읽기 →" data-en="Read more on the blog (Korean) →">블로그에서 자세히 읽기 →</a>
+        </div>
+      </article>
+      <article class="guide">
+        <h3 data-ko="해외 제품을 수입하기 전에 무엇을 확인하나요?" data-en="What should be checked before importing into Korea?">해외 제품을 수입하기 전에 무엇을 확인하나요?</h3>
+        <p data-ko="공급처에 인증서가 있어도 우리 회사가 바로 팔 수 있는 것은 아닙니다." data-en="A certificate held by the supplier does not automatically let another company sell the product in Korea.">공급처에 인증서가 있어도 우리 회사가 바로 팔 수 있는 것은 아닙니다.</p>
+        <ul>
+          <li data-ko="CE나 FCC는 KC를 대신하지 않습니다." data-en="CE and FCC do not replace KC.">CE나 FCC는 KC를 대신하지 않습니다.</li>
+          <li data-ko="인증번호를 직접 조회해 모델명과 제조사를 맞춰 보세요." data-en="Look up the certificate number and match the model and manufacturer.">인증번호를 직접 조회해 모델명과 제조사를 맞춰 보세요.</li>
+          <li data-ko="누구 이름으로 받은 인증인지 보고, 대상 품목은 통관 전에 마치세요." data-en="Check whose name the approval is in, and complete it before customs clearance where it applies.">누구 이름으로 받은 인증인지 보고, 대상 품목은 통관 전에 마치세요.</li>
+        </ul>
+        <div class="guide-links">
+          <a href="#contact" data-pick="0" data-ko="내 제품으로 문의하기 →" data-en="Ask about my product →">내 제품으로 문의하기 →</a>
+          <a data-blog="import" target="_blank" rel="noopener" hidden data-ko="블로그에서 자세히 읽기 →" data-en="Read more on the blog (Korean) →">블로그에서 자세히 읽기 →</a>
+        </div>
+      </article>
+      <article class="guide">
+        <h3 data-ko="인증 비용과 기간은 왜 업체마다 다른가요?" data-en="Why do cost and lead time vary?">인증 비용과 기간은 왜 업체마다 다른가요?</h3>
+        <p data-ko="같은 이름의 제품도 전원, 무선 기능, 모델 수에 따라 시험 항목이 달라집니다." data-en="Test items change with power source, wireless functions, and the number of models.">같은 이름의 제품도 전원, 무선 기능, 모델 수에 따라 시험 항목이 달라집니다.</p>
+        <ul>
+          <li data-ko="견적에서 시험 수수료, 인증기관 수수료, 대행료가 나뉘어 있는지 보세요." data-en="See whether test fees, certification body fees, and consulting fees are listed separately.">견적에서 시험 수수료, 인증기관 수수료, 대행료가 나뉘어 있는지 보세요.</li>
+          <li data-ko="불합격했을 때의 수정 지원과 재시험 비용을 미리 물어보세요." data-en="Ask in advance how fixes and retests are charged after a failure.">불합격했을 때의 수정 지원과 재시험 비용을 미리 물어보세요.</li>
+          <li data-ko="인증된 모듈과 어댑터를 쓰면 준비할 일이 줄어들 수 있습니다." data-en="Using approved modules and adapters can reduce the work.">인증된 모듈과 어댑터를 쓰면 준비할 일이 줄어들 수 있습니다.</li>
+        </ul>
+        <div class="guide-links">
+          <a href="#contact" data-pick="0" data-ko="내 제품으로 문의하기 →" data-en="Ask about my product →">내 제품으로 문의하기 →</a>
+          <a data-blog="cost" target="_blank" rel="noopener" hidden data-ko="블로그에서 자세히 읽기 →" data-en="Read more on the blog (Korean) →">블로그에서 자세히 읽기 →</a>
+        </div>
+      </article>
+      <article class="guide">
+        <h3 data-ko="전자파 시험에서 떨어졌다면 어디부터 볼까요?" data-en="Failed an EMC test? Where to start">전자파 시험에서 떨어졌다면 어디부터 볼까요?</h3>
+        <p data-ko="대책부터 붙이기 전에 원인을 좁히는 것이 먼저입니다." data-en="Narrow down the cause before adding countermeasures.">대책부터 붙이기 전에 원인을 좁히는 것이 먼저입니다.</p>
+        <ul>
+          <li data-ko="결과 그래프에서 몇 MHz가 기준을 얼마나 넘었는지 확인합니다." data-en="Check which frequency exceeded the limit and by how much.">결과 그래프에서 몇 MHz가 기준을 얼마나 넘었는지 확인합니다.</li>
+          <li data-ko="케이블, 어댑터, 기능을 한 번에 하나씩 바꾸며 기록합니다." data-en="Change one thing at a time (cable, adapter, function) and keep a record.">케이블, 어댑터, 기능을 한 번에 하나씩 바꾸며 기록합니다.</li>
+          <li data-ko="부품이나 회로를 바꿨다면 인증 변경 절차가 필요한지 확인합니다." data-en="If parts or circuits change, check whether the certificate must be updated.">부품이나 회로를 바꿨다면 인증 변경 절차가 필요한지 확인합니다.</li>
+        </ul>
+        <div class="guide-links">
+          <a href="#contact" data-pick="1" data-ko="내 제품으로 문의하기 →" data-en="Ask about my product →">내 제품으로 문의하기 →</a>
+          <a data-blog="emc" target="_blank" rel="noopener" hidden data-ko="블로그에서 자세히 읽기 →" data-en="Read more on the blog (Korean) →">블로그에서 자세히 읽기 →</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -472,30 +621,35 @@
     <div>
       <small class="contact-kicker">Contact</small>
       <h2 data-ko="상담 및 견적 문의" data-en="Contact CNS">상담 및 견적 문의</h2>
-      <p data-ko="문의 유형을 선택하고 버튼을 누르면 메일 제목과 기본 양식이 자동으로 채워집니다." data-en="Select an inquiry topic to pre-fill your email draft.">
-        문의 유형을 선택하고 버튼을 누르면 메일 제목과 기본 양식이 자동으로 채워집니다.
-      </p>
+      <p data-ko="문의 유형을 고르면 적을 내용이 아래에 나옵니다. 아는 것만 채우셔도 됩니다." data-en="Choose a topic and fill in what you know. Blank items are fine.">문의 유형을 고르면 적을 내용이 아래에 나옵니다. 아는 것만 채우셔도 됩니다.</p>
       <div class="chips" id="topicChips">
-        <button type="button" class="chip active"
+        <button type="button" class="chip active" aria-pressed="true"
           data-ko="신규 인증" data-en="New Certification"
           data-topic-ko="[신규 인증] KC/해외 인증 문의"
           data-topic-en="[New Certification] KC / Global Certification Inquiry">신규 인증</button>
-        <button type="button" class="chip"
+        <button type="button" class="chip" aria-pressed="false"
           data-ko="디버깅" data-en="Debugging"
           data-topic-ko="[디버깅] 사전검증/불합격 대응 문의"
           data-topic-en="[Debugging] Pre-test / Failure Support Inquiry">디버깅</button>
-        <button type="button" class="chip"
+        <button type="button" class="chip" aria-pressed="false"
           data-ko="변경·파생" data-en="Modifications"
           data-topic-ko="[변경/파생] 파생모델·인증서 변경 문의"
           data-topic-en="[Modification/Derivative] Certificate Change Inquiry">변경·파생</button>
-        <button type="button" class="chip"
+        <button type="button" class="chip" aria-pressed="false"
           data-ko="17025 자문" data-en="17025 Advisory"
           data-topic-ko="[자문] ISO/IEC 17025·KOLAS 자문 문의"
           data-topic-en="[Advisory] ISO/IEC 17025 / KOLAS Consulting Inquiry">17025 자문</button>
       </div>
-      <a id="mailtoLink" href="mailto:cns@i-cns.com?subject=%5B%EC%8B%A0%EA%B7%9C%20%EC%9D%B8%EC%A6%9D%5D%20KC%2F%ED%95%B4%EC%99%B8%20%EC%9D%B8%EC%A6%9D%20%EB%AC%B8%EC%9D%98&body=1.%20%EC%A0%9C%ED%92%88%EB%AA%85%20%2F%20%EB%AA%A8%EB%8D%B8%EB%AA%85%3A%0D%0A2.%20%EB%8C%80%EC%83%81%20%EC%8B%9C%EC%9E%A5%20%28%EA%B5%AD%EB%82%B4%2F%ED%95%B4%EC%99%B8%29%3A%0D%0A3.%20%EB%AA%A9%ED%91%90%20%EC%9D%BC%EC%A0%95%3A%0D%0A4.%20%EA%B8%B0%EC%A1%B4%20%EC%9D%B8%EC%A6%9D%EB%B2%88%ED%98%B8%20%28%ED%95%B4%EB%8B%B9%20%EC%8B%9C%29%3A%0D%0A5.%20%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%0D%0A" class="btn-red" data-ko="이메일로 문의하기 →" data-en="Send Email Inquiry →">
-        이메일로 문의하기 →
-      </a>
+      <label class="inq-label" for="inquiryText" data-ko="문의 내용" data-en="Your inquiry">문의 내용</label>
+      <textarea id="inquiryText" class="inq-text" rows="9" spellcheck="false"></textarea>
+      <p class="inq-hint" data-ko="버튼을 누르면 이 내용이 담긴 메일이나 문자 작성 화면이 열립니다. 사양서, 회로도, 사진은 메일에 첨부해 주세요." data-en="The button opens a draft with this text in your mail app. Please attach specifications, schematics, and photos there.">버튼을 누르면 이 내용이 담긴 메일이나 문자 작성 화면이 열립니다. 사양서, 회로도, 사진은 메일에 첨부해 주세요.</p>
+      <div class="actions">
+        <a id="mailtoLink" href="mailto:cns@i-cns.com" class="btn-red" data-ko="이메일로 문의하기 →" data-en="Send Email Inquiry →">이메일로 문의하기 →</a>
+        <a id="smsLink" href="sms:010-4730-7645" class="btn-light" hidden>문자로 문의하기</a>
+        <button type="button" id="copyInquiryBtn" class="btn-light" data-ko="내용 복사" data-en="Copy Text">내용 복사</button>
+        <a id="kakaoLink" class="btn-light" target="_blank" rel="noopener" hidden data-ko="카카오톡 상담" data-en="KakaoTalk">카카오톡 상담</a>
+      </div>
+      <p id="inqStatus" class="inq-status" role="status"></p>
     </div>
 
     <div class="info-card">
@@ -507,16 +661,16 @@
         <span>Email</span>
         <div style="display:flex; align-items:center; gap:10px;">
           <button type="button" class="copy" id="copyEmailBtn" data-ko="복사" data-en="Copy">복사</button>
-          <strong id="emailText" class="email-addr">cns@i-cns.com</strong>
+          <strong><a id="emailText" class="email-addr" href="mailto:cns@i-cns.com">cns@i-cns.com</a></strong>
         </div>
       </div>
       <div class="info-row">
-        <span>HP</span>
-        <strong data-ko="010-4730-7645" data-en="+82-10-4730-7645">010-4730-7645</strong>
+        <span data-ko="휴대폰" data-en="Mobile">휴대폰</span>
+        <strong><a href="tel:+821047307645" data-ko="010-4730-7645" data-en="+82-10-4730-7645">010-4730-7645</a></strong>
       </div>
       <div class="info-row">
-        <span>TEL</span>
-        <strong data-ko="031-831-8438" data-en="+82-31-831-8438">031-831-8438</strong>
+        <span data-ko="전화" data-en="Tel">전화</span>
+        <strong><a href="tel:+82318318438" data-ko="031-831-8438" data-en="+82-31-831-8438">031-831-8438</a></strong>
       </div>
     </div>
   </div>
@@ -524,70 +678,158 @@
 
 <footer>
   <div class="wrap ftr">
-    <div data-ko="씨엔에스 (Certification Network Service) | www.i-cns.com" data-en="CNS (Certification Network Service) | www.i-cns.com">씨엔에스 (Certification Network Service) | www.i-cns.com</div>
-    <div>&copy; 2026 CNS. All rights reserved.</div>
+    <div class="ftr-main">
+      <div data-ko="씨엔에스 (Certification Network Service) | 대표 채수욱 | www.i-cns.com" data-en="CNS (Certification Network Service) | www.i-cns.com">씨엔에스 (Certification Network Service) | 대표 채수욱 | www.i-cns.com</div>
+      <div id="bizInfo" hidden></div>
+      <div data-ko="씨엔에스는 인증 컨설팅 업체입니다. 시험과 인증서 발급은 제품에 맞는 시험·인증기관과 연계해 진행합니다." data-en="CNS is a certification consultancy. Testing and certificate issuance are carried out by the testing and certification bodies suited to your product.">씨엔에스는 인증 컨설팅 업체입니다. 시험과 인증서 발급은 제품에 맞는 시험·인증기관과 연계해 진행합니다.</div>
+    </div>
+    <div>&copy; 2027 CNS. All rights reserved.</div>
   </div>
 </footer>
 
-<script>
-  let currentLang = 'ko';
-  const langBtns = document.querySelectorAll('.lang button');
-  const chips = document.querySelectorAll('#topicChips .chip');
-  const mailtoLink = document.getElementById('mailtoLink');
-  const emailAddr = document.getElementById('emailText').textContent.trim().toLowerCase();
-  const copyBtn = document.getElementById('copyEmailBtn');
+<div class="callbar">
+  <a class="call" href="tel:+821047307645" data-ko="전화하기" data-en="Call">전화하기</a>
+  <a class="ask" href="#contact" data-ko="문의 남기기" data-en="Write to us">문의 남기기</a>
+</div>
 
-  function updateMailto() {
-    const activeChip = document.querySelector('#topicChips .chip.active');
-    const topic = currentLang === 'en' ? activeChip.dataset.topicEn : activeChip.dataset.topicKo;
-    const body = currentLang === 'en'
-      ? "1. Product / Model Name:%0D%0A2. Target Market (Korea / Global):%0D%0A3. Target Schedule:%0D%0A4. Existing Certificate No. (if any):%0D%0A5. Inquiry Details:%0D%0A"
-      : "1. 제품명 / 모델명:%0D%0A2. 대상 시장 (국내/해외):%0D%0A3. 목표 일정:%0D%0A4. 기존 인증번호 (해당 시):%0D%0A5. 문의 내용:%0D%0A";
+<script>
+  /* ===== 여기만 채우면 됩니다 =====
+     따옴표 안에 값을 넣으면 화면에 나타나고, 비워 두면 보이지 않습니다. */
+  const SITE = {
+    bizNo: '',      // 사업자등록번호
+    address: '',    // 사업장 주소
+    kakaoUrl: '',   // 카카오톡 채널 주소 (https://로 시작)
+    blog: {         // 블로그에 올린 글의 주소 (https://로 시작)
+      kc: '',       // 1. 내 제품은 어떤 KC 인증을 받아야 할까
+      import: '',   // 2. 수입 전에 확인할 것
+      cost: '',     // 3. 비용과 기간
+      emc: ''       // 4. 전자파 시험 불합격
+    }
+  };
+
+  /* 문의 유형별 양식 (위 버튼 순서와 같음) */
+  const FORMS = {
+    ko: [
+      ['제품명 / 모델명', '판매할 나라', '전원 (220V, 어댑터, 배터리, USB)', '무선 기능 (블루투스, 와이파이 등)', '이미 받은 인증이나 성적서', '희망 출시일', '문의 내용', '회신받을 연락처'],
+      ['제품명 / 모델명', '불합격했거나 확인할 시험', '기준을 넘은 주파수와 초과량', '지금까지 해 본 대책', '재시험 예정일', '문의 내용', '회신받을 연락처'],
+      ['제품명 / 모델명', '기존 인증번호', '바뀌는 부분 (부품, 회로, 외관, 모델명 등)', '적용 희망일', '문의 내용', '회신받을 연락처'],
+      ['회사 / 기관명', '시험 분야', '현재 상황 (신규 준비, 유지, 갱신)', '목표 시기', '자문이 필요한 부분', '회신받을 연락처']
+    ],
+    en: [
+      ['Product / Model Name', 'Target Market', 'Power Source (mains, adapter, battery, USB)', 'Wireless Functions', 'Existing Certificates or Test Reports', 'Target Launch Date', 'Inquiry Details', 'Your Contact'],
+      ['Product / Model Name', 'Failed or Planned Test', 'Frequency and Margin over Limit', 'Countermeasures Tried So Far', 'Retest Date', 'Inquiry Details', 'Your Contact'],
+      ['Product / Model Name', 'Existing Certificate No.', 'What Is Changing (parts, circuit, exterior, model name)', 'Target Date', 'Inquiry Details', 'Your Contact'],
+      ['Company / Organization', 'Testing Field', 'Current Status (new, maintaining, renewal)', 'Target Date', 'Advisory Needed', 'Your Contact']
+    ]
+  };
+
+  const $ = id => document.getElementById(id);
+  let currentLang = 'ko';
+  let topicIndex = 0;
+  const drafts = {};   // 유형을 바꿔도 쓰던 글이 남도록 기억
+  const langBtns = document.querySelectorAll('.lang button');
+  const chips = [...document.querySelectorAll('#topicChips .chip')];
+  const mailtoLink = $('mailtoLink'), smsLink = $('smsLink'), inquiry = $('inquiryText'), inqStatus = $('inqStatus');
+  const emailAddr = $('emailText').textContent.trim().toLowerCase();
+  const copyBtn = $('copyEmailBtn');
+  const isTouch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+
+  const key = () => currentLang + topicIndex;
+  const template = () => FORMS[currentLang][topicIndex].map((q, i) => `${i + 1}. ${q}: `).join('\n');
+
+  function updateLinks() {
+    const d = chips[topicIndex].dataset;
+    const topic = currentLang === 'en' ? d.topicEn : d.topicKo;
+    const body = encodeURIComponent(inquiry.value.replace(/\r?\n/g, '\r\n'));
     mailtoLink.href = `mailto:${emailAddr}?subject=${encodeURIComponent(topic)}&body=${body}`;
+    smsLink.href = `sms:010-4730-7645?body=${encodeURIComponent(topic + '\n' + inquiry.value)}`;
+    smsLink.hidden = !(isTouch && currentLang === 'ko');
   }
 
-  langBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      langBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentLang = btn.dataset.lang;
-      document.documentElement.lang = currentLang;
+  function showForm() {
+    inquiry.value = drafts[key()] ?? template();
+    inqStatus.textContent = '';
+    updateLinks();
+  }
 
-      document.querySelectorAll('[data-ko][data-en]').forEach(el => {
-        if (el.tagName === 'META') {
-          el.setAttribute('content', el.dataset[currentLang]);
-        } else {
-          el.innerHTML = el.dataset[currentLang];
-        }
-      });
-
-      updateMailto();
+  function pickTopic(i) {
+    topicIndex = i;
+    chips.forEach((c, n) => {
+      c.classList.toggle('active', n === i);
+      c.setAttribute('aria-pressed', n === i);
     });
-  });
+    showForm();
+  }
 
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      chips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      updateMailto();
+  function setLang(lang) {
+    currentLang = lang;
+    langBtns.forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+      b.setAttribute('aria-pressed', b.dataset.lang === lang);
     });
-  });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-ko][data-en]').forEach(el => {
+      if (el.tagName === 'META') {
+        el.setAttribute('content', el.dataset[lang]);
+      } else {
+        el.innerHTML = el.dataset[lang];
+      }
+    });
+    showBizInfo();
+    showForm();
+  }
+
+  function showBizInfo() {
+    const en = currentLang === 'en', parts = [];
+    if (SITE.bizNo) parts.push((en ? 'Business Registration No. ' : '사업자등록번호 ') + SITE.bizNo);
+    if (SITE.address) parts.push((en ? 'Address: ' : '주소: ') + SITE.address);
+    $('bizInfo').textContent = parts.join(' | ');
+    $('bizInfo').hidden = !parts.length;
+  }
+
+  function copyText(text, done, fail) {
+    const p = navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject();
+    p.then(done, fail);
+  }
+
+  langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+  chips.forEach((chip, i) => chip.addEventListener('click', () => pickTopic(i)));
+  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => pickTopic(Number(a.dataset.pick))));
+  inquiry.addEventListener('input', () => { drafts[key()] = inquiry.value; updateLinks(); });
 
   copyBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(emailAddr).then(() => {
+    copyText(emailAddr, () => {
       copyBtn.textContent = currentLang === 'en' ? 'Copied' : '복사됨';
-      setTimeout(() => {
-        copyBtn.textContent = currentLang === 'en' ? 'Copy' : '복사';
-      }, 1600);
+      setTimeout(() => { copyBtn.textContent = currentLang === 'en' ? 'Copy' : '복사'; }, 1600);
+    }, () => {});
+  });
+
+  $('copyInquiryBtn').addEventListener('click', () => {
+    const en = currentLang === 'en';
+    copyText(inquiry.value, () => {
+      inqStatus.textContent = en ? `Copied. Please paste it into an email to ${emailAddr}.` : `복사했습니다. ${emailAddr} 로 보내는 메일에 붙여 넣어 주세요.`;
+    }, () => {
+      inquiry.focus(); inquiry.select();
+      inqStatus.textContent = en ? 'The text is selected. Please copy it.' : '내용을 선택해 두었습니다. 복사를 눌러 주세요.';
     });
   });
 
+  const isWeb = u => /^https:\/\//.test(u);
+  document.querySelectorAll('[data-blog]').forEach(a => {
+    const url = SITE.blog[a.dataset.blog];
+    if (isWeb(url)) { a.href = url; a.hidden = false; }
+  });
+  if (isWeb(SITE.kakaoUrl)) { $('kakaoLink').href = SITE.kakaoUrl; $('kakaoLink').hidden = false; }
+
   document.addEventListener('contextmenu', (e) => {
-    if (e.target.closest('img, .hero, .hero-media')) e.preventDefault();
+    if (e.target.closest('img')) e.preventDefault();
   });
   document.addEventListener('dragstart', (e) => {
-    if (e.target.closest('img, .hero, .hero-media')) e.preventDefault();
+    if (e.target.closest('img')) e.preventDefault();
   });
+
+  /* 주소 끝에 ?lang=en 을 붙이면 영어로 열림 */
+  setLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko');
 </script>
 </body>
 </html>
