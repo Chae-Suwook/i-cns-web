@@ -274,7 +274,10 @@
       padding: 72px 0;
       border-top: 1px solid var(--line);
     }
-    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 40px; align-items: start; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 40px; align-items: stretch; }
+    /* 왼쪽 글과 오른쪽 연락처 상자의 위아래 끝을 맞춤 */
+    .contact-main { display: flex; flex-direction: column; }
+    .contact-main .actions { margin-top: auto; }
     .contact h2 { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--ink); }
     .contact p { font-size: 0.96rem; color: var(--sub); margin-bottom: 24px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
@@ -288,21 +291,13 @@
       background: var(--ink); border-color: var(--ink);
       color: var(--bg); box-shadow: 0 4px 10px rgba(17, 24, 39, 0.15);
     }
-    .inq-label { display: block; font-size: 0.92rem; font-weight: 700; margin-bottom: 8px; }
-    .inq-text {
-      display: block; width: 100%; min-height: 236px; padding: 14px 16px; resize: vertical;
-      font: inherit; font-size: 1rem; line-height: 1.7; color: var(--ink);
-      background: var(--bg); border: 1px solid #94A3B8; border-radius: 8px;
-    }
-    .contact .inq-hint { font-size: 0.88rem; margin: 10px 0 18px; }
-    .contact .inq-status { min-height: 1.6em; font-size: 0.9rem; font-weight: 700; margin: 12px 0 0; color: #166534; }
     .contact .btn-red, .contact .btn-light { min-height: 48px; }
     .info-card {
       background: var(--bg);
       border: 1px solid #CBD5E1;
       border-top: 3px solid var(--red-bright);
       border-radius: 12px; padding: 28px;
-      display: flex; flex-direction: column; gap: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
       box-shadow: 0 12px 28px rgba(17, 24, 39, 0.06);
     }
     .contact-kicker {
@@ -627,10 +622,10 @@
 
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
-    <div>
+    <div class="contact-main">
       <small class="contact-kicker">Contact</small>
       <h2 data-ko="상담 및 견적 문의" data-en="Contact CNS">상담 및 견적 문의</h2>
-      <p data-ko="문의 유형을 고르면 적을 내용이 아래에 나옵니다. 아는 것만 채우셔도 됩니다." data-en="Choose a topic and fill in what you know. Blank items are fine.">문의 유형을 고르면 적을 내용이 아래에 나옵니다. 아는 것만 채우셔도 됩니다.</p>
+      <p data-ko="문의 유형을 고르고 이메일 버튼을 누르면 적을 항목이 담긴 메일이 열립니다. 카카오톡 버튼은 대화창으로 바로 이어집니다. 사양서, 회로도, 사진도 함께 보내 주시면 좋습니다." data-en="Choose a topic and press the email button to open a draft with the details we need. The KakaoTalk button takes you straight to the chat. Specifications, schematics, and photos are welcome too.">문의 유형을 고르고 이메일 버튼을 누르면 적을 항목이 담긴 메일이 열립니다. 카카오톡 버튼은 대화창으로 바로 이어집니다. 사양서, 회로도, 사진도 함께 보내 주시면 좋습니다.</p>
       <div class="chips" id="topicChips">
         <button type="button" class="chip active" aria-pressed="true"
           data-ko="신규 인증" data-en="New Certification"
@@ -649,15 +644,10 @@
           data-topic-ko="[자문] ISO/IEC 17025·KOLAS 자문 문의"
           data-topic-en="[Advisory] ISO/IEC 17025 / KOLAS Consulting Inquiry">17025 자문</button>
       </div>
-      <label class="inq-label" for="inquiryText" data-ko="문의 내용" data-en="Your inquiry">문의 내용</label>
-      <textarea id="inquiryText" class="inq-text" rows="9" spellcheck="false"></textarea>
-      <p class="inq-hint" data-ko="이메일 버튼은 이 내용이 담긴 메일 작성 화면을 엽니다. 카카오톡 버튼은 이 내용을 복사하고 대화창을 열어 주니, 붙여 넣어 보내 주세요. 사양서, 회로도, 사진도 함께 보내 주시면 좋습니다." data-en="The email button opens a draft with this text in your mail app. The KakaoTalk button copies the text and opens the chat, so you can paste it there. Specifications, schematics, and photos are welcome too.">이메일 버튼은 이 내용이 담긴 메일 작성 화면을 엽니다. 카카오톡 버튼은 이 내용을 복사하고 대화창을 열어 주니, 붙여 넣어 보내 주세요. 사양서, 회로도, 사진도 함께 보내 주시면 좋습니다.</p>
       <div class="actions">
         <a id="mailtoLink" href="mailto:cns@i-cns.com" class="btn-red" data-ko="이메일로 문의하기 →" data-en="Send Email Inquiry →">이메일로 문의하기 →</a>
         <a id="kakaoLink" class="btn-light" target="_blank" rel="noopener" hidden data-ko="카카오톡으로 문의하기" data-en="Chat on KakaoTalk">카카오톡으로 문의하기</a>
-        <button type="button" id="copyInquiryBtn" class="btn-light" data-ko="내용 복사" data-en="Copy Text">내용 복사</button>
       </div>
-      <p id="inqStatus" class="inq-status" role="status"></p>
     </div>
 
     <div class="info-card">
@@ -709,7 +699,7 @@
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* 저장이 막힌 브라우저 */ } }
   };
 
-  /* 문의 유형별 양식 (위 버튼 순서와 같음) */
+  /* 이메일에 미리 담기는 문의 유형별 양식 (위 버튼 순서와 같음) */
   const FORMS = {
     ko: [
       ['제품명 / 모델명', '판매할 나라', '전원 (220V, 어댑터, 배터리, USB)', '무선 기능 (블루투스, 와이파이 등)', '이미 받은 인증이나 성적서', '희망 출시일', '문의 내용', '회신받을 연락처'],
@@ -728,27 +718,19 @@
   const $ = id => document.getElementById(id);
   let currentLang = 'ko';
   let topicIndex = 0;
-  const drafts = {};   // 유형을 바꿔도 쓰던 글이 남도록 기억
   const langBtns = document.querySelectorAll('.lang button');
   const chips = [...document.querySelectorAll('#topicChips .chip')];
-  const mailtoLink = $('mailtoLink'), inquiry = $('inquiryText'), inqStatus = $('inqStatus');
+  const mailtoLink = $('mailtoLink');
   const emailAddr = $('emailText').textContent.trim().toLowerCase();
   const copyBtn = $('copyEmailBtn');
 
-  const key = () => currentLang + topicIndex;
-  const template = () => FORMS[currentLang][topicIndex].map((q, i) => `${i + 1}. ${q}: `).join('\n');
+  const template = () => FORMS[currentLang][topicIndex].map((q, i) => `${i + 1}. ${q}: `).join('\r\n');
 
   function updateLinks() {
     const d = chips[topicIndex].dataset;
     const topic = currentLang === 'en' ? d.topicEn : d.topicKo;
-    const body = encodeURIComponent(inquiry.value.replace(/\r?\n/g, '\r\n'));
+    const body = encodeURIComponent(template());
     mailtoLink.href = `mailto:${emailAddr}?subject=${encodeURIComponent(topic)}&body=${body}`;
-  }
-
-  function showForm() {
-    inquiry.value = drafts[key()] ?? template();
-    inqStatus.textContent = '';
-    updateLinks();
   }
 
   function pickTopic(i) {
@@ -757,7 +739,7 @@
       c.classList.toggle('active', n === i);
       c.setAttribute('aria-pressed', n === i);
     });
-    showForm();
+    updateLinks();
   }
 
   function setLang(lang) {
@@ -779,7 +761,7 @@
     });
     saved.set('lang', lang);
     showBizInfo();
-    showForm();
+    updateLinks();
   }
 
   function showBizInfo() {
@@ -799,23 +781,11 @@
   langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
   chips.forEach((chip, i) => chip.addEventListener('click', () => pickTopic(i)));
   document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => pickTopic(Number(a.dataset.pick))));
-  inquiry.addEventListener('input', () => { drafts[key()] = inquiry.value; updateLinks(); });
-
   copyBtn.addEventListener('click', () => {
     copyText(emailAddr, () => {
       copyBtn.textContent = currentLang === 'en' ? 'Copied' : '복사됨';
       setTimeout(() => { copyBtn.textContent = currentLang === 'en' ? 'Copy' : '복사'; }, 1600);
     }, () => {});
-  });
-
-  $('copyInquiryBtn').addEventListener('click', () => {
-    const en = currentLang === 'en';
-    copyText(inquiry.value, () => {
-      inqStatus.textContent = en ? `Copied. Please paste it into an email to ${emailAddr}.` : `복사했습니다. ${emailAddr} 로 보내는 메일에 붙여 넣어 주세요.`;
-    }, () => {
-      inquiry.focus(); inquiry.select();
-      inqStatus.textContent = en ? 'The text is selected. Please copy it.' : '내용을 선택해 두었습니다. 복사를 눌러 주세요.';
-    });
   });
 
   const isWeb = u => /^https:\/\//.test(u);
@@ -824,12 +794,6 @@
     if (isWeb(url)) { a.href = url; a.hidden = false; }
   });
   if (isWeb(SITE.kakaoUrl)) { $('kakaoLink').href = SITE.kakaoUrl; $('kakaoLink').hidden = false; }
-  /* 카카오톡에는 글을 미리 채울 수 없어서, 적은 내용을 복사해 두고 대화창을 엶 */
-  $('kakaoLink').addEventListener('click', () => {
-    copyText(inquiry.value, () => {
-      inqStatus.textContent = currentLang === 'en' ? 'Your text is copied. Please paste it into the chat.' : '적은 내용을 복사했습니다. 대화창에 붙여 넣어 주세요.';
-    }, () => {});
-  });
 
   document.addEventListener('contextmenu', (e) => {
     if (e.target.closest('img')) e.preventDefault();
