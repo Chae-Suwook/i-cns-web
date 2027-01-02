@@ -1,0 +1,1 @@
+window.FB_CONFIG={apiKey:"AIzaSyBXoZRYX-RGxY7xRO7vtlN6aD6SGsgT8WU",authDomain:"cns-erp-9d695.firebaseapp.com",projectId:"cns-erp-9d695",storageBucket:"cns-erp-9d695.firebasestorage.app",messagingSenderId:"1038767465268",appId:"1:1038767465268:web:b98e34ce1854b27baa7b61"};
